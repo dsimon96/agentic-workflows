@@ -1,10 +1,12 @@
 ---
 name: clarify
-description: Route an unsettled engineering decision to Matt Pocock’s installed interview skills and carry the settled intent into design.
+description: Resolve unsettled engineering intent with Matt Pocock’s installed interview skills. Use when a user choice would change behavior, scope or acceptance.
 ---
 
-# Grill the brief
+# Clarify
 
-Invoke Matt Pocock’s `grill-with-docs` for decisions that belong in the project's vocabulary or design records. Invoke his `grill-me` for conversational exploration. Pass the user's request, any decisions already settled, and the scope of authorized documentation edits. Keep one interviewer throughout so each answer informs the next round. Follow the installed interview skill for factual lookups, delegating a bounded investigation when a repository fact could resolve a branch. Continue the interview only while an unanswered choice changes the brief. Skip this stage when the request already supplies the contract and examples.
+Take the request and any existing brief or decisions. Invoke Matt Pocock’s `grill-me` for conversation or `grill-with-docs` when the user wants decisions recorded in project docs. Use the installed skill in place and preserve its companion instructions.
 
-Carry forward the agreed behavior, one concrete acceptance example and any question that could change the design. When a downstream reviewer needs a written specification, invoke Matt Pocock’s `to-spec` with the agreed decisions and use the resulting document as the handoff.
+Keep one interviewer so each answer can inform the next round. Look up cheap facts before asking. Delegate a bounded factual investigation when it saves time or avoids distracting the interviewer. Ask the user about unresolved choices that change the goal, acceptance or scope. If the request already settles those choices, extract the brief directly.
+
+Return agreed behavior, at least one concrete acceptance example, applicable constraints and any remaining choice with its owner. Present the brief and ask whether to continue clarifying or begin design. Wait for the user to advance. A standalone request stops at the brief. Keep the brief in chat unless the user asks for documentation or a persistent handoff is needed.
