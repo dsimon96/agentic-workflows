@@ -9,6 +9,12 @@ Identify the requested endpoint, scope and current decision. Start where existin
 
 A bounded patch with settled behavior and an existing verification seam can enter at build. Skip optional plan review when direct verification covers the risk. A user-requested or agreed required review stays a prerequisite. If the user invokes the whole workflow for a working-tree patch, finish with self-review within that delivery scope. A direct invocation of build stops at its own handoff.
 
+## Recommend an approach
+
+Once you know enough to choose the next step, recommend the smallest route that can reach the requested endpoint. Name the task signal, the stages or skills worth using, and the next observation that could change the route. For a routine patch, a sentence is enough. Use the [routing guidance](references/routing.md) when the task is uncertain, consequential or changes shape.
+
+Reassess after a new reproduction, an unsettled design fork, a review finding or evidence that work is more coupled than expected. Explain material route changes in chat. Continue routine, reversible work within scope. Bring a changed material tradeoff or a conflict with an explicit user requirement to the user.
+
 | Stage | Invoke | Carry forward |
 | --- | --- | --- |
 | Investigation and requirements | [investigate](../investigate/SKILL.md) | Observed behavior, acceptance examples, constraints and open questions |

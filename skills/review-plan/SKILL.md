@@ -7,6 +7,8 @@ description: Review and refine an engineering plan with Google EGM. Use for a fr
 
 Use the selected design and the plan revision in scope. If the user asks to draft a plan here, use their agreed direction and distinguish the draft from its review outcome. A standalone draft request ends at the draft.
 
+For a new plan or agreed changes to its prose, use pstack's `technical-writing` and `unslop` as described in the [design writing guidance](../design/references/writing.md). If the helper is unavailable in a standalone install, invoke those installed pstack skills directly. Preserve accepted requirements, evidence, and revision-specific review status.
+
 When the selected design lives in chat or a ticket and the review provider needs a file, use a local snapshot of the selected design as its target. Give a new snapshot one clear Implementation Plan heading when the selected review needs a design and implementation split. Reuse a suitable plan file when available. Keep the existing ticket or doc as the primary record.
 
 Invoke Google's installed `egm-review` with the plan and an explicit mode. Use one fresh comprehension pass for self-containment (stage 6 in versions with numbered stages). Choose critique for design risk and readiness for execution risk, with their permitted baseline. Run the full pipeline when several review questions warrant it. Use `egm-resolve` when its interaction fits the requested finding resolution. A fresh reviewer gets the selected revision and permitted baseline without the authoring conversation, private rationale or prior verdicts. If required fresh review cannot run, return the draft and pending status and pause dependent work. Label an optional same-context pass separately.

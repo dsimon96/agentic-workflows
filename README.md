@@ -38,6 +38,14 @@ Import or copy the eight folders in `skills/` into the same skills directory rec
 | [Build](skills/build/SKILL.md) | One owner implements and verifies vertical slices with Matt Pocock's `tdd`. | Use `implement-spec` when independent tickets and its delivery steps fit the scope. |
 | [Self-review](skills/self-review/SKILL.md) | Inspect the complete task diff and acceptance evidence. | Use EGM Lite's standalone diff review for a fresh pass, Matt Pocock's `code-review` for spec and standards, or pstack's `thermos` for a deeper audit. |
 
+## Adapt the route as you learn
+
+The workflow suggests a route once it has enough evidence. A reproducible patch can go straight to build and self-review. A newly discovered behavior choice can send it back to interactive design. The agent explains the reason for a material change in chat. [Routing guidance](skills/engineering-workflow/references/routing.md)
+
+When producing or refining a design document, the workflow uses pstack's `technical-writing` and `unslop`. It keeps the agreed requirements and evidence intact. [Design writing guidance](skills/design/references/writing.md)
+
+On Cursor, configure arena runners and the cross-judge pool through pstack's `setup-pstack`. You can also request models for one run when Cursor's native subagent dispatch accepts them. EGM Goldfish model selection on Cursor is deferred. [Cursor arena settings](skills/compare/references/cursor-arena.md)
+
 ## Interaction and review rounds
 
 In **interactive mode**, the agent brings you design choices and batches of material findings from design review and self-review. You decide how to handle the follow-ups. An end-to-end request allows routine stage transitions within scope. Named endpoints and explicit checkpoints still apply.

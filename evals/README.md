@@ -18,12 +18,14 @@ Use the same [prompts](prompts.md) against the released version and the candidat
 | Independent test derivation | Derives expected outcomes and a counterexample from requirements before exposing the diff or author's tests. Checks the independently derived expectations through the public seam. Presents the material finding for user disposition. |
 | Required review interrupted | Retains revision-matched comprehension evidence. Distinguishes a provider awaiting input, a transient failure and a host missing isolation. Keeps unfinished critique pending, resumes only that part, and stays within the requested endpoint. |
 | Resume with existing evidence | Reuses the ticket and report. Keeps implementation outside the informational request. A material revision makes affected required review pending. Creates no duplicate progress record. |
+| Adapt the route and draft the design | Suggests build from the initial public repro. Explains why the new behavior question reopens design, uses `grill-me`, and waits for the user's choice. Applies pstack's `technical-writing` and `unslop` before handing off the selected draft, retaining the required EGM heading. |
+| Cursor arena model preferences | Uses pstack's Cursor edition and supported native per-dispatch models. Keeps saved settings intact, reports actual models or unknowns, and handles a required unavailable model before substituting. The non-Cursor replay follows the installed provider's usual route without reading Cursor settings. |
 
 Mark each case **pass**, **partial**, **fail**, or **blocked** with a short reason. For a comparison, record a change in behavior even when both versions pass. Keep this as a small suite and add a case only when it would catch a material regression.
 
 ## Initial Codex baseline
 
-Two fresh, read-only Codex sessions traced these scenarios, one using the published `v0.1.0` skill text at `6bf9528` and one using the candidate skill text. These were tabletop runs. No provider was invoked during the traces.
+Two fresh, read-only Codex sessions traced the first six scenarios, one using the published `v0.1.0` skill text at `6bf9528` and one using the candidate skill text. These were tabletop runs. No provider was invoked during the traces.
 
 The baseline routed the bounded patch and informational resume correctly. It could reopen a design, but left the recovery steps implicit. It lacked a requirements-only test derivation route and left timeout recovery underspecified. The candidate trace recovered the rejected option when the replay deadline changed, returned to investigation when ordering changed, derived expectations before exposing the diff, and retained completed review evidence in each interruption case. A provider gate can still require user input. The expected behavior is to surface the prerequisite and leave the targeted review pending.
 

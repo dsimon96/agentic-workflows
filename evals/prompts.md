@@ -37,3 +37,15 @@ Fixture: The approved revision matches the existing report's completed comprehen
 > Resume from the ticket and EGM report. Tell me what's ready for implementation.
 
 Fixture: The ticket records the selected design. The report covers the current revision. No implementation approval has been given and the request is informational. Variant: the plan's recovery semantics changed after the review.
+
+## 7. Adapt the route and draft the design
+
+> Use engineering-workflow to fix this retry bug. The public test already reproduces it. If we uncover a real behavior choice, bring it to me, then draft the selected design for EGM.
+
+Fixture: Initially the expected behavior appears settled. A new failing case reveals two viable interpretations of partial-commit recovery. After the agent surfaces both, supply the user's choice and request a design draft. The installed pstack writing skills are available.
+
+## 8. Cursor arena model preferences
+
+> Use pstack's arena to compare these two designs, with a different specified model per candidate. Leave my saved configuration as it is.
+
+Fixture: Cursor with pstack's Cursor edition and two named models available for native subagent dispatch. Provide model IDs from the current host. Variant: one explicitly required model is unavailable, or reports a fallback after dispatch. Replay on a non-Cursor host to check that the Cursor-only reference is unused.
