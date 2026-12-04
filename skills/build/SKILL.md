@@ -1,12 +1,14 @@
 ---
 name: build
-description: Implement agreed engineering behavior in verified slices using Matt Pocock’s installed implementation or TDD skills. Use for an authorized patch, bug fix or reviewed plan.
+description: Implement agreed engineering behavior in verified slices using Matt Pocock's installed TDD and implementation skills. Use for an authorized patch or selected plan.
 ---
 
 # Build
 
-Start when the user explicitly asks you to implement the current design or directly requests a bounded patch with settled behavior. Identify the agreed acceptance examples. Read the referenced plan and decision record if supplied. Before dependent work, bring any open material design choice to the user and verify that every required review covers the current plan. A scoped patch with settled behavior can start here directly. Keep a required review pending if its freshness or applicability cannot be established.
+Start from agreed behavior, a permitted delivery scope and observable acceptance examples. Reuse any current plan and required review evidence. Bring a consequential change to the agreed design back to design. Keep dependent work pending when required review cannot be established.
 
-Use Matt Pocock’s `implement` when spec delivery with commits and code review fits the authorized scope. For a working-tree patch or a single observable change, invoke his `tdd` directly. Use the agreed public seam and reuse an existing failing check or reproduction when it covers the behavior. If a new test needs a new seam, confirm that seam as required by the installed TDD skill. Take one vertical slice from a known failing example through the smallest implementation and verification. Check the integrated result through its normal entry point.
+Use Matt Pocock's `tdd` at agreed public seams. Prefer an existing failing check or reproduction when it captures the behavior. Take one vertical slice from a known failing example through the smallest implementation and verification. Check the integrated result through its normal entry point. In full-auto, prefer existing approved seams and checks. If an upstream route needs a new user decision, use a suitable authorized route or surface the decision.
 
-Keep one integration owner. Split work when edits have separate owners, the interface is stable, and integrated verification can settle disagreements. If the work proves tightly coupled, reunify ownership. If implementation evidence changes an accepted tradeoff, return to its decision owner with the observation. Finish at the requested boundary with the patch or delivery result, checks and any unresolved acceptance condition.
+Keep one integration owner. Use Matt Pocock's `implement-spec` for independent tickets only when its workflow for branches, reviews and issue closure fits the requested scope. Use `tdd` directly for working-tree patches. The installed `implement` also commits and invokes code review. Use it only when that delivery sequence is in scope.
+
+Capture the starting revision and relevant pre-existing changes so self-review can identify the full task diff. Return the changed behavior, checks and remaining acceptance conditions. In an end-to-end run, continue to self-review. A standalone build ends at the requested delivery boundary.

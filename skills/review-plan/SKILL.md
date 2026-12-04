@@ -1,12 +1,22 @@
 ---
 name: review-plan
-description: Prepare or review a selected engineering plan using Google EGM’s installed review skill. Use for a fresh handoff check, design critique or implementation readiness review.
+description: Review and refine an engineering plan with Google EGM. Use for a fresh handoff check, design critique, readiness review or follow-up on a revised plan.
 ---
 
-# Review the plan
+# Review and refine the plan
 
-Drafting and reviewing are separate actions. Draft when the user asks you to formulate a plan for their selected direction, then present the draft and wait for them to start review. A direct request to review a supplied draft authorizes that review. For a local plan, write down the behavior, consequential decisions, implementation steps and acceptance checks. Use a single Implementation Plan heading so EGM can identify the boundary. Invoke Matt Pocock’s `to-spec` when publication to the configured issue tracker is within scope. Its workflow publishes the specification. Pause before developing a selected plan that depends on an open user-owned choice.
+Use the selected design and the plan revision in scope. If the user asks to draft a plan here, use their agreed direction and distinguish the draft from its review outcome. A standalone draft request ends at the draft.
 
-For a plan handoff, start with one fresh EGM comprehension pass. Invoke Google’s installed `egm-review` using its current comprehension mode (stage 6 in versions with numbered stages). Pass the document and empty additional context. Stop after the selected stage unless more review is in scope. For design risk or implementation readiness, use the corresponding upstream mode with the required baseline. Let the installed provider handle reviewer prompts and reports. A fresh context excludes the drafting conversation, author-only rationale and prior verdicts. If the host cannot provide that context, record required review as pending. Skip optional review for a small change with direct acceptance evidence.
+When the selected design lives in chat or a ticket and the review provider needs a file, use a local snapshot of the selected design as its target. Give a new snapshot one clear Implementation Plan heading when the selected review needs a design and implementation split. Reuse a suitable plan file when available. Keep the existing ticket or doc as the primary record.
 
-Match the report to the reviewed plan snapshot and state whether the required review is complete or pending. Resolve findings against evidence and return to the decision owner if findings change a settled tradeoff. Refresh affected review when substance changes. Carry editorial changes forward only when a diff establishes equivalent reviewed substance. Return the plan, findings, snapshot, status and remaining decisions. Give the user the next options, such as revising the plan, asking for another review or authorizing implementation. Wait for their choice. A standalone review ends with this handoff.
+Invoke Google's installed `egm-review` with the plan and an explicit mode. Use one fresh comprehension pass for self-containment (stage 6 in versions with numbered stages). Choose critique for design risk and readiness for execution risk, with their permitted baseline. Run the full pipeline when several review questions warrant it. Use `egm-resolve` when its interaction fits the requested finding resolution. A fresh reviewer gets the selected revision and permitted baseline without the authoring conversation, private rationale or prior verdicts. If required fresh review cannot run, return the draft and pending status and pause dependent work. Label an optional same-context pass separately.
+
+For full-auto, supply the target, mode and baseline explicitly. Check whether the installed entry point can complete the intended review without user gates. In versions where `uninterrupted` runs all five phases, use it only if that scope and cost fit. If a focused review finishes and the provider offers a next-stage gate, end the invocation at its completed report within the agreed scope. If a required review cannot complete without a user decision, surface that pending decision. An optional review can use a labeled same-context pass.
+
+## Findings and follow-up
+
+Validate the findings before proposing changes. In interactive mode, present material findings together with evidence, proposed fixes or deferrals, and consequences. Apply agreed refinements. In full-auto, resolve findings within the established behavior and permissions. Return to design if a finding opens a consequential tradeoff the accepted brief does not settle.
+
+Match every round to the reviewed revision using its commit and path, retained snapshot or digest. Carry resolved findings and their rationale in chat or the existing report before a new round replaces any provider output. Run another focused round if the revision changes the basis of a finding, required evidence needs refreshing, or the user asks. Stop when required review applies and material findings are resolved or accepted. Surface unresolved findings if a user limit is reached, progress stalls, or required reviewers are unavailable. In full-auto, default to one pass and one warranted follow-up when no round budget was given.
+
+Return the plan, review outcome, dispositions and any remaining decision. An end-to-end run can build within the accepted scope once the review gate is satisfied. A standalone review ends at this handoff.
