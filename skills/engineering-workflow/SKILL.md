@@ -28,7 +28,7 @@ At each checkpoint, say what is ready and ask for the next action. An end-to-end
 
 Treat a user-requested independent comparison or plan review as required for the work that depends on it. If the host cannot provide the requested independence, record the requirement as pending, explain the blocker and continue independent work within scope. If explicit instructions conflict, such as solo execution and independent arena, ask which to honor. Follow the installed provider’s entry point using the host’s invocation capability or read it in place so its own resources resolve. Qualify provider names when they collide.
 
-Use chat for short runs. For a pause or resume across sessions, use the [handoff protocol](references/handoff.md) to preserve the pending checkpoint, explicit user decisions, review provenance and scope. A change to staffing alone leaves valid decisions and evidence usable.
+Carry working context and stage transitions in chat. Across sessions, reuse the relevant design doc, ticket or upstream report. Summarize the next action and link those artifacts in chat. If a durable handoff would otherwise lose a material fact, use the [resume guidance](references/handoff.md) to record just what is missing. A change to staffing alone leaves valid decisions and evidence usable.
 
 ## Adjust effort as the task changes
 

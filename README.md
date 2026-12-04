@@ -23,7 +23,7 @@ You can enter at any stage with a direct request on an existing artifact, such a
 
 ## Pause and resume
 
-Start at the stage that matches the evidence you already have. For a short run the coordinator carries decisions in chat. For longer work, it links a [Markdown handoff](skills/engineering-workflow/references/handoff.md) with the next action and plan revision. For example, “Resume this approved plan and run one fresh comprehension pass” reuses your design and pauses after review so you can decide whether to build.
+Start at the stage that matches the evidence you already have. Carry decisions and stage transitions in chat. A new session can resume from an existing design doc, Linear ticket or upstream report. Record only the missing context that the next session needs. For example, “Resume from this approved plan and its EGM report” lets the agent verify the reviewed revision and bring you the implementation decision. See the [resume guidance](skills/engineering-workflow/references/handoff.md).
 
 If a host can only fork with conversation history, a required independent review stays pending. You can still ask for a direct comparison and a tracer bullet when an observable result can decide the choice.
 
