@@ -1,0 +1,14 @@
+{
+  "name": "agentic-workflows-local",
+  "owner": {
+    "name": "Agentic Workflows"
+  },
+  "plugins": [
+    {
+      "name": "agentic-workflows",
+      "source": "./",
+      "category": "Productivity"
+    }
+  ],
+  "description": "Local catalog for the Agentic Workflows skill library."
+}

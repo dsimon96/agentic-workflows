@@ -1,0 +1,11 @@
+{
+  "name": "agentic-workflows",
+  "version": "0.1.0",
+  "description": "Personal engineering skills for investigation, design, review, implementation, and self-review.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agentic Workflows",
+    "shortDescription": "Personal engineering skills",
+    "category": "Productivity"
+  }
+}

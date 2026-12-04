@@ -2,6 +2,34 @@
 
 [Engineering-workflow](skills/engineering-workflow/SKILL.md) coordinates installed Matt Pocock, pstack and Google EGM skills. Use the whole workflow or invoke a stage directly. Each entry point follows the [Agent Skills format](https://agentskills.io/specification).
 
+## Import the library
+
+Use the repository root or the extracted package directory. The same eight skills ship in all formats. Install Matt Pocock’s skills, pstack, and Google EGM separately in your chosen harness. The library invokes the upstream skills already available there.
+
+### Claude Code
+
+Load the package for one session with `claude --plugin-dir /path/to/agentic-workflows`. For a persistent install, register the local marketplace and install the plugin. Start with `/agentic-workflows:engineering-workflow`. [Claude Code marketplace docs](https://code.claude.com/docs/en/plugins/create-marketplace)
+
+```sh
+claude plugin marketplace add /path/to/agentic-workflows
+claude plugin install agentic-workflows@agentic-workflows-local
+```
+
+### Codex
+
+Register the same local marketplace and install the plugin. In Codex desktop, you can also select **Agentic Workflows** from the registered marketplace in the Plugins Directory. Start a new session and select `engineering-workflow` from the skill picker. [Codex plugin docs](https://developers.openai.com/plugins/build/plugins)
+
+```sh
+codex plugin marketplace add /path/to/agentic-workflows
+codex plugin add agentic-workflows@agentic-workflows-local
+```
+
+### Other Agent Skills harnesses
+
+Import or copy the eight folders in `skills/` into the same skills directory recognized by your harness. Keep their folder names and contents, including `engineering-workflow/references/`, intact so relative links work. Start with `engineering-workflow`. Hosts that support the [Agent Plugins format](https://agent-plugins.org/) can use the root `plugin.json`.
+
+## Stages
+
 | Stage | Default | When to add depth |
 | --- | --- | --- |
 | [Investigate](skills/investigate/SKILL.md) | Gather facts, requirements and acceptance examples. | Use Matt Pocock's `diagnosing-bugs` for a hard repro or `research` for a bounded primary-source investigation. |
