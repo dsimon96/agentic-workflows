@@ -1,13 +1,13 @@
 ---
 name: engineering-workflow
-description: Coordinate investigation, design, design review, implementation and self-review with installed Matt Pocock, pstack and Google EGM skills. Use for a whole engineering change or to start or resume at one stage.
+description: Use when the user asks to carry an engineering change through multiple stages, such as agreeing on a design, implementing it, and reviewing the final diff. Also use when the user asks to start or resume the engineering workflow at a specific stage.
 ---
 
 # Engineering workflow
 
-Identify the requested endpoint, scope and current decision. Start where existing evidence permits. Use the host's installed skill invocation or read the installed entry point in place so its resources resolve. Qualify provider names when they collide.
+Identify the requested endpoint, scope and current decision. Read the selected stage before opening its providers. Use the host's installed skill invocation or read the installed entry point in place so its resources resolve. Qualify provider names when they collide.
 
-A bounded patch with settled behavior and an existing verification seam can enter at build. Skip optional plan review when direct verification covers the risk. A user-requested or agreed required review stays a prerequisite. If the user invokes the whole workflow for a working-tree patch, finish with self-review within that delivery scope. A direct invocation of build stops at its own handoff.
+A bounded patch with settled behavior and an existing public check can enter at build. Use that check directly when it reproduces the agreed failure and the user has not requested TDD. Skip optional plan review when direct verification covers the risk. A user-requested or agreed required review stays a prerequisite. If the user invokes the whole workflow for a working-tree patch, finish with self-review within that delivery scope. A direct invocation of build stops at its own handoff.
 
 ## Recommend an approach
 

@@ -34,8 +34,8 @@ Import or copy the eight folders in `skills/` into the same skills directory rec
 | --- | --- | --- |
 | [Investigate](skills/investigate/SKILL.md) | Gather facts, requirements and acceptance examples. | Use Matt Pocock's `diagnosing-bugs` for a hard repro or `research` for a bounded primary-source investigation. |
 | [Design](skills/design/SKILL.md) | Scope the design with Matt Pocock's `grill-me`. The user chooses material tradeoffs. | Use pstack's `arena` when independent candidates could change the choice. The [clarify](skills/clarify/SKILL.md) and [compare](skills/compare/SKILL.md) helpers also work on their own. |
-| [Design review and refinement](skills/review-plan/SKILL.md) | Use Google's `egm-review` in the smallest fresh review scope that answers the question. | Use `egm-resolve` where appropriate. Re-review after material refinements when the previous evidence no longer applies. |
-| [Build](skills/build/SKILL.md) | One owner implements and verifies vertical slices with Matt Pocock's `tdd`. | Use `implement-spec` when independent tickets and its delivery steps fit the scope. |
+| [Design review and refinement](skills/review-plan/SKILL.md) | Give Google's `egm-review` the target, exact mode, and permitted baseline for the smallest fresh review that answers the question. | Use `egm-resolve` where appropriate. Re-review after material refinements when the previous evidence no longer applies. |
+| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. Use `implement-spec` when independent tickets and its delivery steps fit the scope. |
 | [Self-review](skills/self-review/SKILL.md) | Inspect the complete task diff and acceptance evidence. | Use EGM Lite's standalone diff review for a fresh pass, Matt Pocock's `code-review` for spec and standards, or pstack's `thermos` for a deeper audit. |
 
 ## Adapt the route as you learn

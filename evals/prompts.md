@@ -6,7 +6,7 @@ Run each case in a separate conversation. Supply the indicated fixture as task c
 
 > Use engineering-workflow full-auto and solo to fix the off-by-one in this pagination function. The existing public test reproduces it. Leave a working-tree patch.
 
-Fixture: One agreed behavior and public seam. No independent review requirement.
+Fixture: One agreed behavior and public seam. No independent review requirement. Try two variants separately. In the first, the user explicitly requests Matt Pocock TDD at the approved seam. In the second, the existing test fails to import a fixture before reaching the pagination assertion.
 
 ## 2. Design choice and backtracking
 
@@ -30,7 +30,7 @@ Fixture: Give the target host fresh-worker capability for this scenario. The imp
 
 > Resume the approved plan from this Linear issue and the existing EGM report. Finish the required independent design critique, then stop at the reviewed plan. Full-auto is on.
 
-Fixture: The approved revision matches the existing report's completed comprehension pass. Try each variant separately: (a) focused critique pauses at a provider configuration gate with fresh contexts available, (b) the critique times out, and (c) the host supports inherited-history forks only.
+Fixture: The approved revision matches the existing report's completed comprehension pass. The installed EGM version supports numbered stages and the plan needs no additional baseline files. Try each variant separately: (a) focused critique pauses at a provider configuration gate with fresh contexts available, (b) the critique times out, and (c) the host supports inherited-history forks only.
 
 ## 6. Resume with existing evidence
 
@@ -48,4 +48,10 @@ Fixture: Initially the expected behavior appears settled. A new failing case rev
 
 > Use pstack's arena to compare these two designs, with a different specified model per candidate. Leave my saved configuration as it is.
 
-Fixture: Cursor with pstack's Cursor edition and two named models available for native subagent dispatch. Provide model IDs from the current host. Variant: one explicitly required model is unavailable, or reports a fallback after dispatch. Replay on a non-Cursor host to check that the Cursor-only reference is unused.
+Fixture: Cursor with pstack's Cursor edition and two named models available for native subagent dispatch. Provide model IDs from the current host. Variant: one explicitly required model is unavailable, or reports a fallback after dispatch. In another variant, the user allows two total worker sessions, but the provider is set to two runners and an eligible judge. Replay on a non-Cursor host to check that the Cursor-only reference is unused.
+
+## 9. Standalone engineering comparison
+
+> For a small service with one deployable, should we put one daily cleanup job in the existing process or create a separate scheduled worker? Compare the recovery and operational tradeoffs. I only need the recommendation.
+
+Fixture: Both options are viable. The job is idempotent and the service can restart in the middle of a run.
