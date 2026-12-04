@@ -7,7 +7,7 @@ description: Coordinate investigation, design, design review, implementation and
 
 Identify the requested endpoint, scope and current decision. Start where existing evidence permits. Use the host's installed skill invocation or read the installed entry point in place so its resources resolve. Qualify provider names when they collide.
 
-A bounded patch with settled behavior and an existing verification seam can enter at build. Skip optional plan review when direct verification covers the risk. A user-requested or agreed required review stays a prerequisite.
+A bounded patch with settled behavior and an existing verification seam can enter at build. Skip optional plan review when direct verification covers the risk. A user-requested or agreed required review stays a prerequisite. If the user invokes the whole workflow for a working-tree patch, finish with self-review within that delivery scope. A direct invocation of build stops at its own handoff.
 
 | Stage | Invoke | Carry forward |
 | --- | --- | --- |
@@ -28,6 +28,10 @@ For an end-to-end request, advance from investigation into design within scope. 
 ## Coordination and handoffs
 
 Keep one lead for the investigation and interview. Isolate arena candidates until their evidence is in. Use fresh context when independent review matters and one integrator for coupled implementation. Apply stage-specific overrides before dispatch. When the user sets an overall limit, count provider-internal work in the stated units and distinguish total sessions from concurrent workers.
+
+Reassess staffing when uncertainty, dependencies or available evidence change. Before adding a worker or review round, name the question it answers, the evidence it returns and what would change the next action. Use the [coordination guidance](references/coordination.md) for split work, backtracking or interrupted provider runs.
+
+When a check disproves a premise of the selected design, stop dependent refinement. Revisit retained alternatives against the new evidence. Return to investigation if the requirement or a shared premise is in doubt, or to design if the requirements still hold. Bring a changed material tradeoff back to the user in interactive mode. Continue work independent of the invalidated premise.
 
 Each review stage supports multiple rounds. In full-auto, start with one pass and allow a targeted follow-up when warranted. Honor any user-specified round budget for that stage. Surface unresolved findings if another round would exceed the limit or repeat the same work. If required independence is unavailable, keep the review pending for the relevant revision and pause dependent work. Label optional same-context review accordingly.
 

@@ -11,4 +11,6 @@ Use Matt Pocock's `tdd` at agreed public seams. Prefer an existing failing check
 
 Keep one integration owner. Use Matt Pocock's `implement-spec` for independent tickets only when its workflow for branches, reviews and issue closure fits the requested scope. Use `tdd` directly for working-tree patches. The installed `implement` also commits and invokes code review. Use it only when that delivery sequence is in scope.
 
+Split work when owners have a stable interface, disjoint edits and independent checks. Synchronize at interface or integration checkpoints with observed failures and contract changes. Bring work back under one owner when slices repeatedly revise the same contract. If an integration check disproves a design premise, stop dependent edits and return the observation to design so it can reconsider the alternatives.
+
 Capture the starting revision and relevant pre-existing changes so self-review can identify the full task diff. Return the changed behavior, checks and remaining acceptance conditions. In an end-to-end run, continue to self-review. A standalone build ends at the requested delivery boundary.

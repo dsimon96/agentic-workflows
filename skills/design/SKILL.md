@@ -11,4 +11,6 @@ Use the local [compare helper](../compare/SKILL.md) for experiments and alternat
 
 In full-auto, scope from the ticket, repo and acceptance evidence. State working assumptions and select against the established constraints. Ask when the brief leaves a consequential product or architecture preference unsettled. Honor required independent comparison. Label a direct comparison as same-context when independence was optional.
 
+When review or implementation disproves a premise, identify which requirements and assumptions still hold. Check retained alternatives against the new evidence before spending another round on the current approach. If the failed premise was shared, investigate it again. Bring a changed tradeoff to the user in interactive mode and preserve the outcome with the existing design.
+
 Explain the chosen behavior, tradeoff, implementation outline and verification seam. Use chat or the existing plan or Linear ticket. Invoke Matt Pocock's `to-spec` when its issue publication is authorized. For a local plan headed to EGM, write an Implementation Plan section so the provider can identify the review boundary. Move into the intended review within the agreed scope. A standalone design ends with the selected design or the decision still needed.

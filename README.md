@@ -61,4 +61,8 @@ Carry working context in chat. For a new session, point to the existing design d
 
 Agent Management Science experiments found that more peer communication increased agreement on both correct and incorrect answers, and that the better team structure varied by task. This workflow uses isolated proposals for uncertain design forks, shared context for coupled implementation, and fresh reviewers when independence would answer a distinct question. The defaults are engineering judgments. Adjust each stage against observed defects, rework, elapsed time and cost. [AMS research](https://agent-sciences.org/blog/ams/)
 
+Reassess coordination when new evidence changes the question or the work becomes coupled. Keep a viable alternative and the evidence that would reopen it when that could save later work. For a subtle correctness risk, a fresh reviewer can derive expected behavior from requirements before seeing the diff. [Coordination guidance](skills/engineering-workflow/references/coordination.md)
+
+Use the [conformance replays](evals/README.md) to compare workflow versions across harnesses. Record whether the run simulated provider behavior or exercised live calls.
+
 The library invokes upstream skills in place. Qualify names when the host offers them. Matt Pocock and pstack both publish `tdd`. Check the provider's delivery behavior before invocation. For example, `to-spec` publishes to the issue tracker and `implement` commits and calls code review. [Matt Pocock's skills](https://www.aihero.dev/skills), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Google EGM](https://egm.dev/).

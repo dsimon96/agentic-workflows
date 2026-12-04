@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentic-workflows",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Personal engineering skills for investigation, design, review, implementation, and self-review."
 }
