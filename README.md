@@ -1,0 +1,35 @@
+# Personal engineering workflows
+
+This library composes the Matt Pocock, pstack and Google EGM skills already available in your agent. The local skills choose which upstream skill to invoke, what to pass it, and how much work to spend. Start with [engineering-workflow](skills/engineering-workflow/SKILL.md) for an end-to-end change, or name a stage directly.
+
+| Local skill | Installed skill it invokes | Handoff |
+| --- | --- | --- |
+| [clarify](skills/clarify/SKILL.md) | Matt Pocock’s `grill-me` or `grill-with-docs`, then `to-spec` when needed | Agreed behavior and examples |
+| [compare](skills/compare/SKILL.md) | Direct comparison for cheap choices, otherwise pstack’s `arena` with Matt Pocock’s `tdd` for executable tracer bullets | Recommendation and evidence for the decision owner |
+| [review-plan](skills/review-plan/SKILL.md) | Google EGM’s `egm-review` | Reviewed plan and outstanding decisions |
+| [build](skills/build/SKILL.md) | Matt Pocock’s `implement` for spec delivery or `tdd` for a bounded patch | Integrated behavior and checks |
+
+Use provider-qualified names when the host offers them. Both Matt Pocock and pstack publish a skill named `tdd`. The tracer-bullet and implementation routes here use Matt Pocock’s version. Each local entry point follows the [portable Agent Skills format](https://agentskills.io/specification).
+
+## Example requests
+
+- “Use engineering-workflow. Grill me on retry semantics, write the plan, then run EGM’s comprehension test. Stop at the reviewed plan.”
+- “Arena the two retry designs. Have each candidate test a crash after a committed row. Reserve one fresh session for EGM after selection. Cap the whole task at five extra sessions.”
+- “The failing test settles the design. Stay solo and use Matt Pocock’s TDD workflow to fix it. Leave the patch in the working tree.”
+
+“Keep me involved in the architectural choice” means the agent tests what it can, presents the recommendation and waits for your choice before planning or building around it. “Choose the design and ship it” delegates that choice to the agent.
+
+## How the defaults are chosen
+
+| Stage | Starting point | When more coordination earns its cost |
+| --- | --- | --- |
+| Clarify | One interviewer retains the user's context across rounds. | Investigate a factual branch separately when its answer could eliminate a product question. The user still owns the preference. |
+| Compare | Settle reversible choices with one comparison or probe. For a consequential fork, run two independent arena candidates and pstack’s judgment step. | Add a third candidate for a distinct mechanism. Keep early attempts isolated so a persuasive first answer cannot anchor the others. |
+| Review plan | At a handoff, run one fresh EGM comprehension pass. Routine changes with direct verification can skip optional review. | Select design critique or readiness review when failure would be expensive. Repeat after a consequential revision when a material question remains. |
+| Build | One owner takes a vertical slice through its acceptance check. | Parallelize pieces with stable interfaces and disjoint edits when the time saved exceeds integration cost. One owner verifies the combined result. |
+
+In the AMS peer-reading experiment, frequent communication increased agreement on both correct and incorrect answers. In its coding experiment, changing how the same ten agents communicated changed which team performed better across tasks. These results motivate isolating early design exploration and sharing context when edits depend on one another. The candidate counts and review depth above are engineering judgments. [AMS research](https://agent-sciences.org/blog/ams/)
+
+Tune a stage using comparable past tasks. For example, before making a second review routine, check whether it repeatedly caught consequential omissions after the first pass, and what that cost in elapsed time and extra sessions. A user can still set an overall budget explicitly.
+
+Upstream references: [Matt Pocock’s skills](https://www.aihero.dev/skills), [pstack arena](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md), [Google EGM](https://egm.dev/).
