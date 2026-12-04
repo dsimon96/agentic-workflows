@@ -40,7 +40,31 @@ Import or copy the eight folders in `skills/` into the same skills directory rec
 
 ## Adapt the route as you learn
 
-The workflow suggests a route once it has enough evidence. A reproducible patch can go straight to build and self-review. A newly discovered behavior choice can send it back to interactive design. The agent explains the reason for a material change in chat. [Routing guidance](skills/engineering-workflow/references/routing.md)
+The flowchart shows an end-to-end implementation request. If you invoke a stage directly, start there and stop at its handoff.
+
+```mermaid
+flowchart TD
+    Start(["engineering-workflow"])
+    Start -->|Full workflow| Investigate["`**Investigate**
+investigate
+Optional · diagnosing-bugs
+or research`"]
+    Investigate --> Design["`**Design**
+design · grill-me if interactive
+Optional · clarify, compare, arena`"]
+    Design --> Review["`**Plan review if needed**
+review-plan · egm-review
+Optional · egm-resolve`"]
+    Review --> Build["`**Build and verify**
+build · tdd when needed or requested`"]
+    Build --> SelfReview["`**Self-review**
+self-review
+Optional · egm-lite, code-review, or thermos`"]
+    SelfReview --> Done(["Deliver with verification results"])
+    Start -->|Bounded patch| Build
+```
+
+Take the bounded-patch route when behavior is settled, an existing public check reproduces the failure, and no plan review is required. Return to design if new evidence overturns a premise or reveals a behavior choice. When self-review leads to agreed fixes, return to build and rerun the affected checks. The agent explains material route changes in chat. [Routing guidance](skills/engineering-workflow/references/routing.md)
 
 When producing or refining a design document, the workflow uses pstack's `technical-writing` and `unslop`. It keeps the agreed requirements and evidence intact. [Design writing guidance](skills/design/references/writing.md)
 
