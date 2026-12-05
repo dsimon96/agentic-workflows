@@ -54,6 +54,10 @@ For engineering changes where I want to agree on the design or review findings b
 
 pstack's session-start hook routes multi-file and design work to `poteto-mode`, but it gives user instructions and direct requests precedence. Either this line or an explicit request to use the workflow therefore settles which one routes. Inside a run, the workflow calls individual pstack skills and never loads `poteto-mode`.
 
+## Verified checks
+
+Build and self-review run the agreed checks through [`skills/build/scripts/verify`](skills/build/scripts/verify). It runs each check from the repository root, shows the output of failures, and ends with a line naming the tree id it ran on. A "checks pass" claim cites that line, and `verify --tree` shows whether it still covers the current code, so a result from before the last edit shows up as stale. The script needs only bash and git, and writes nothing to the repository or your environment. The library installs no hooks. Run `tests/verify_test.sh` to test the script.
+
 ## Stages
 
 | Stage | Default | When to add depth |
