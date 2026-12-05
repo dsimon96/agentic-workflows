@@ -15,10 +15,10 @@ In **full-auto**, pick an entry point without user gates. Use `uninterrupted`, w
 
 ## Handle findings
 
-Give each reviewer a named question and criteria up front. Validate findings before proposing changes, and keep evidence-backed disagreements. In interactive mode, present **material** findings with evidence, a proposed fix or deferral, and consequences, then apply what the user agrees. In full-auto, resolve them within established behavior. For a disproved premise, follow [when a premise fails](../engineering-workflow/references/coordination.md#when-a-premise-fails). For another round, follow [review rounds](../engineering-workflow/references/coordination.md#review-rounds).
+Give each reviewer a named question and criteria up front. Follow [handle findings](../engineering-workflow/references/coordination.md#handle-findings) and [review rounds](../engineering-workflow/references/coordination.md#review-rounds).
 
 ## Done when
 
 - **Required review** covers the current revision, or is reported **pending** with dependent work paused.
-- Each material finding has a disposition from its owner. Same-context passes are labeled.
-- The report gives the plan, outcome, dispositions and remaining decision. An end-to-end run can build. A standalone run stops here.
+- Each **material** finding has a disposition from its owner. Same-context passes are labeled.
+- The report gives the plan, outcome, dispositions and remaining decision. A standalone run stops here.

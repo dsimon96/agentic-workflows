@@ -11,19 +11,19 @@ This workflow owns the run and takes precedence over session-start routing from 
 
 ## Recommend a route
 
-Before acting, recommend the smallest route to the endpoint. Name the task signal, the stages or skills to use, and the observation that would change the route. One sentence suffices for a routine patch. Use the [routing guidance](references/routing.md) when the task is uncertain, consequential or changes shape.
+Before acting, recommend the smallest route to the endpoint. Name the task signal, the stages or skills to use, and the observation that would change the route. One sentence suffices for a routine patch. Weigh scope clarity, available verification, the cost of a wrong decision and dependencies, and route the work you can see now.
 
 Behavior is settled only when the request, a record or an existing check states it. A fix that needs a rule the request leaves open, such as what counts as a duplicate, is a design choice. Put the options to the user before editing. A bounded patch with settled behavior and an existing public check enters at build. Skip optional plan review when direct verification covers the risk. **Required review** stays a prerequisite. A whole-workflow run on a working-tree patch ends with self-review.
 
 Reassess after a new reproduction, design fork, review finding or sign of tighter coupling. Explain route changes in chat. Bring a changed **material** tradeoff, or a conflict with an explicit user requirement, to the user.
 
-| Stage | Invoke | Carry forward |
-| --- | --- | --- |
-| Investigation and requirements | [investigate](../investigate/SKILL.md) | Observed behavior, acceptance examples, constraints and open questions |
-| Design | [design](../design/SKILL.md) | Selected direction, tradeoffs and a plan suitable for review |
-| Design review and refinement | [review-plan](../review-plan/SKILL.md) | Current plan revision, findings and agreed dispositions |
-| Implementation | [build](../build/SKILL.md) | Scoped change, verification and the starting point for diff review |
-| Self-review | [self-review](../self-review/SKILL.md) | Verified final diff, follow-up dispositions and any remaining gap |
+| Stage | Invoke | Enter when | Carry forward |
+| --- | --- | --- | --- |
+| Investigation and requirements | [investigate](../investigate/SKILL.md) | The failure is unclear or hard to reproduce, or requirements are missing. | Observed behavior, acceptance examples, constraints and open questions |
+| Design | [design](../design/SKILL.md) | The goal is clear and a material choice remains. | Selected direction, tradeoffs and a plan suitable for review |
+| Design review and refinement | [review-plan](../review-plan/SKILL.md) | Review is required, or the selected design is costly to reverse, needs handoff or has a specific unresolved risk. | Current plan revision, findings and agreed dispositions |
+| Implementation | [build](../build/SKILL.md) | Behavior is settled and an existing public check reproduces the failure. | Scoped change, verification and the starting point for diff review |
+| Self-review | [self-review](../self-review/SKILL.md) | The change is complete. | Verified final diff, follow-up dispositions and any remaining gap |
 
 ## Progress
 
@@ -33,7 +33,7 @@ Interactive is the default. The user decides material design tradeoffs and mater
 
 The original conversation stays the user's point of contact. The lead owns the outcome, keeps working on the next dependent step, and reports worker evidence and any decision the user owns. Defaults: one lead for investigation and the interview, isolated arena candidates, **fresh context** for independent review, one integrator for coupled implementation. Apply the [dispatch rules](references/dispatch.md) at each stage transition. Before adding a worker or review round, name the question it answers.
 
-Use the [coordination guidance](references/coordination.md) for split work, a failed premise, review rounds or a stopped provider, and the [resume guidance](references/handoff.md) in a fresh session.
+Use the [coordination guidance](references/coordination.md) for split work, review findings and rounds, a failed premise, a stopped provider or resuming in a fresh session.
 
 ## Done when
 

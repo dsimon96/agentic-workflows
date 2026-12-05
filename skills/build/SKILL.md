@@ -31,4 +31,4 @@ Matt Pocock's `to-tickets` and `implement` are user-invoked. When tracker public
 - The acceptance check failed before the change and passes after it.
 - The result works through its normal entry point.
 - The report lists changed behavior, checks run, remaining acceptance conditions and the starting revision.
-- An end-to-end run continues to self-review. A standalone run stops at the delivery scope.
+- A standalone run stops at the delivery scope.

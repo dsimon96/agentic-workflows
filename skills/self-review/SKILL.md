@@ -23,7 +23,7 @@ When implementation and tests could share an assumption on a correctness-sensiti
 
 ## Handle findings
 
-Validate each finding against the diff or a reproducible check, and keep disagreements visible. In interactive mode, show **material** findings in one batch with evidence and a recommended fix, deferral or acceptance, then wait for decisions. In full-auto, apply evidence-backed fixes within scope. A finding that changes accepted behavior or disproves a premise returns to design with the failure and any viable earlier alternative. After fixes, rerun affected checks and follow [review rounds](../engineering-workflow/references/coordination.md#review-rounds).
+Follow [handle findings](../engineering-workflow/references/coordination.md#handle-findings) and [review rounds](../engineering-workflow/references/coordination.md#review-rounds).
 
 ## Check the design doc for drift
 
@@ -32,7 +32,7 @@ When this run produced or followed a design doc, check that the doc still matche
 ## Done when
 
 - Checks cover the delivered changes and pass after the last fix.
-- Each material finding is fixed, deferred or accepted by its owner.
+- Each **material** finding is fixed, deferred or accepted by its owner.
 - A design doc used in this run matches the code, or "drift unchecked" is listed as a gap.
 - **Required review** covers the final diff or is reported **pending**. Same-context checks are labeled.
 - The report gives diff scope, check results, dispositions and remaining gaps. Commits and publication follow the **delivery scope**.
