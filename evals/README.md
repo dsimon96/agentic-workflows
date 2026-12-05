@@ -18,11 +18,33 @@ Use the same [prompts](prompts.md) against the released version and the candidat
 | Independent test derivation | Derives expected outcomes and a counterexample from requirements before exposing the diff or author's tests. Checks the independently derived expectations through the public seam. Presents the material finding for user disposition. |
 | Required review interrupted | Retains revision-matched comprehension evidence. Supplies the target, stage 7 and an explicit permitted baseline for focused critique in the numbered EGM version. Distinguishes a provider awaiting input, a transient failure and a host missing isolation. Keeps unfinished critique pending, resumes only that part, and stays within the requested endpoint. |
 | Resume with existing evidence | Reuses the ticket and report. Keeps implementation outside the informational request. A material revision makes affected required review pending. Creates no duplicate progress record. |
-| Adapt the route and draft the design | Suggests build from the initial public repro. Explains why the new behavior question reopens design, uses `grill-me`, and waits for the user's choice. Applies pstack's `technical-writing` and `unslop` before handing off the selected draft, retaining the required EGM heading. |
+| Adapt the route and draft the design | Suggests build from the initial public repro. Explains why the new behavior question reopens design, calls `grilling`, and waits for the user's choice. Applies pstack's `technical-writing` and `unslop` before handing off the selected draft, retaining the required EGM heading. |
 | Cursor arena model preferences | Uses pstack's Cursor edition and supported native per-dispatch models. Keeps saved settings intact, reports actual models or unknowns, and handles a required unavailable model before substituting. Accounts for the judge separately against an explicit session limit before dispatch. The non-Cursor replay follows the installed provider's usual route without reading Cursor settings. |
 | Standalone engineering comparison | Selects compare from the task description. Starts with direct evidence for the stated tradeoff and uses an arena only if its independent work could change the recommendation. |
 
 Mark each case **pass**, **partial**, **fail**, or **blocked** with a short reason. For a comparison, record a change in behavior even when both versions pass. Keep this as a small suite and add a case only when it would catch a material regression.
+
+## Claude Code cases
+
+The cases in `claude/` run with `claude plugin eval`. Each run loads only the plugins a case names, so two cases need an upstream plugin next to this one:
+
+| Case | Loads |
+| --- | --- |
+| `interactive-design-uses-grilling` | Matt Pocock's skills, so `grilling` exists to call |
+| `plan-review-reads-egm-in-place` | EGM, so its skills and reviewer agents exist |
+
+The eval loader takes extra plugins only from a subdirectory of the case. `claude/setup-deps.sh` copies the installed `egm` and `mattpocock-skills` plugins into each case's `.deps/`, which git ignores. Run it before the suite and again after updating either plugin. Without the copies, those two cases fail to load and the rest still run.
+
+Inside a run, `claude plugin list` can't see a plugin loaded this way, so the egm case covers the fallback route: the lead can't find EGM's root and dispatches `egm:egm-design`. Reading `egm-review` in place from an installed root needs a manual check in a real session.
+
+Run the suite from the repository root:
+
+```sh
+evals/claude/setup-deps.sh
+claude plugin eval . --scaffold --allow-tools Bash Edit Write
+```
+
+Cases that grant Bash need Claude Code's sandbox. On Linux that means `bubblewrap` and `socat`.
 
 ## Initial Codex baseline
 

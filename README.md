@@ -8,7 +8,7 @@ Use the repository root or the extracted package directory. The same eight skill
 
 ### Claude Code
 
-Load the package for one session with `claude --plugin-dir /path/to/agentic-workflows`. For a persistent install, register the local marketplace and install the plugin. Start with `/agentic-workflows:engineering-workflow`. The plugin also installs two subagents, `workflow-reviewer` and `workflow-scout`, which the workflow dispatches by name so that review and fact-finding start without the lead's conversation. [Claude Code marketplace docs](https://code.claude.com/docs/en/plugins/create-marketplace)
+Load the package for one session with `claude --plugin-dir /path/to/agentic-workflows`. For a persistent install, register the local marketplace and install the plugin. Start with `/agentic-workflows:engineering-workflow`. The plugin also installs two subagents, `workflow-reviewer` and `workflow-scout`, which the workflow dispatches by name so that review and fact-finding start without the lead's conversation. Both agents also start without your `CLAUDE.md` files, and neither can edit files. The reviewer keeps Bash so it can run tests and reproductions. [Claude Code marketplace docs](https://code.claude.com/docs/en/plugins/create-marketplace)
 
 ```sh
 claude plugin marketplace add /path/to/agentic-workflows
@@ -28,7 +28,7 @@ Codex plugins can't install agent roles, so the workflow needs no `.codex/agents
 
 ### Cursor
 
-Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing this package. It loads the eight skills and the same `workflow-reviewer` and `workflow-scout` agents from `agents/` that Claude Code uses. To test it locally, copy the package into `~/.cursor/plugins/local/agentic-workflows` and reload the window. For a project-local install without the plugin, copy the eight skill folders into `.cursor/skills/` and the two Markdown files from `agents/` into `.cursor/agents/`. Open a new Agent chat and select `engineering-workflow`. The lead returns worker findings in that chat. [Cursor plugin reference](https://cursor.com/docs/plugins/building) · [Cursor subagents](https://cursor.com/docs/agent/subagents)
+Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing this package. It loads the eight skills and the same `workflow-reviewer` and `workflow-scout` agents from `agents/` that Claude Code uses. Cursor documents only `name`, `description`, `model`, `readonly` and `is_background` for agents, and it loads Claude Code agent files for compatibility. Its docs don't mention the Claude Code fields in these files (`omitClaudeMd`, `disallowedTools`, `maxTurns` and `background`), so don't count on them there. On Cursor, the role prose is what keeps the agents from editing files. To test it locally, copy the package into `~/.cursor/plugins/local/agentic-workflows` and reload the window. For a project-local install without the plugin, copy the eight skill folders into `.cursor/skills/` and the two Markdown files from `agents/` into `.cursor/agents/`. Open a new Agent chat and select `engineering-workflow`. The lead returns worker findings in that chat. [Cursor plugin reference](https://cursor.com/docs/plugins/building) · [Cursor subagents](https://cursor.com/docs/agent/subagents)
 
 The package also has a root `plugin.json` for Codex. Cursor's docs don't say which manifest wins when both are present. If **Customize** shows the skills but not the two agents, Cursor has loaded the root manifest. Use the project-local install for the agents in that case.
 
@@ -53,9 +53,9 @@ pstack's session-start hook routes multi-file and design work to `poteto-mode`, 
 | Stage | Default | When to add depth |
 | --- | --- | --- |
 | [Investigate](skills/investigate/SKILL.md) | Gather facts, requirements and acceptance examples. | Use Matt Pocock's `diagnosing-bugs` for a hard repro or `research` for a bounded primary-source investigation. |
-| [Design](skills/design/SKILL.md) | Scope the design with Matt Pocock's `grill-me`. The user chooses material tradeoffs. | Use pstack's `arena` when independent candidates could change the choice. The [clarify](skills/clarify/SKILL.md) and [compare](skills/compare/SKILL.md) helpers also work on their own. |
-| [Design review and refinement](skills/review-plan/SKILL.md) | Give Google's `egm-review` the target, exact mode, and permitted baseline for the smallest fresh review that answers the question. | Use `egm-resolve` where appropriate. Re-review after material refinements when the previous evidence no longer applies. |
-| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. Use `to-tickets` and `implement` when their tracker and commit steps fit the scope. |
+| [Design](skills/design/SKILL.md) | Scope the design with Matt Pocock's `grilling`. The user chooses material tradeoffs. | Use pstack's `arena` when independent candidates could change the choice. The [clarify](skills/clarify/SKILL.md) and [compare](skills/compare/SKILL.md) helpers also work on their own. |
+| [Design review and refinement](skills/review-plan/SKILL.md) | Read Google's `egm-review` in place and give it the target, exact mode, and permitted baseline for the smallest fresh review that answers the question. | Use `egm-resolve` where appropriate. Re-review after material refinements when the previous evidence no longer applies. |
+| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. Suggest that you run `/to-tickets` or `/implement` when their tracker and commit steps fit the scope. |
 | [Self-review](skills/self-review/SKILL.md) | Inspect the complete task diff and acceptance evidence. | Use EGM Lite's standalone diff review for a fresh pass, Matt Pocock's `code-review` for spec and standards, or pstack's `thermos` for a deeper audit. |
 
 ## Adapt the route as you learn
@@ -70,7 +70,7 @@ investigate
 Optional · diagnosing-bugs
 or research`"]
     Investigate --> Design["`**Design**
-design · grill-me if interactive
+design · grilling if interactive
 Optional · clarify, compare, arena`"]
     Design --> Review["`**Plan review if needed**
 review-plan · egm-review
@@ -117,4 +117,4 @@ Reassess coordination when new evidence changes the question or the work becomes
 
 Use the [conformance replays](evals/README.md) to compare workflow versions across harnesses. Record whether the run simulated provider behavior or exercised live calls. On Claude Code, the cases in `evals/claude/` check observable behavior with `claude plugin eval`. Each run makes real model calls, so run them when you choose to spend that.
 
-The library invokes upstream skills in place. Qualify names when the host offers them. Matt Pocock and pstack both publish `tdd`. Check the provider's delivery behavior before invocation. For example, `to-spec` publishes to the issue tracker and `implement` commits and calls code review. [Matt Pocock's skills](https://www.aihero.dev/skills), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Google EGM](https://egm.dev/).
+The library invokes upstream skills in place. Qualify names when the host offers them. Matt Pocock and pstack both publish `tdd`. Check the provider's delivery behavior before invocation. For example, `to-spec` publishes to the issue tracker and `implement` commits and calls code review. It never calls a user-invoked skill, one that sets `disable-model-invocation: true`, through the Skill tool. For Matt Pocock's `to-spec`, `to-tickets` and `implement`, it asks you to run the slash command. It reads EGM skills from EGM's install root and follows them in the lead conversation. [EGM rule](skills/engineering-workflow/references/dispatch.md#run-egm-skills) [Matt Pocock's skills](https://www.aihero.dev/skills), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Google EGM](https://egm.dev/).

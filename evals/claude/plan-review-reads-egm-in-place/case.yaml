@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: plan-review-reads-egm-in-place
+description: A focused EGM design critique reads egm-review in place or dispatches EGM's design reviewer, and never calls an EGM skill through the Skill tool. Needs setup-deps.sh.
+context:
+  scaffold_script: fixture.sh

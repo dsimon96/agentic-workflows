@@ -5,7 +5,7 @@ description: Resolve unsettled engineering intent with Matt Pocock’s installed
 
 # Clarify
 
-Take the request and any existing brief or decisions. Invoke Matt Pocock’s `grill-me` for conversation or `grill-with-docs` when the user wants decisions recorded in project docs. Use the installed skill in place and preserve its companion instructions. If the host exposes only the underlying `grilling` entry point, follow it as the companion of `grill-me`.
+Take the request and any existing brief or decisions. For conversation, call the Skill tool with "grilling" (Matt Pocock’s). When the user wants decisions recorded in project docs, call the Skill tool twice, for "grilling" and "domain-modeling": the same pair the user-invoked `grill-with-docs` runs. Use the installed skills in place and preserve their companion instructions.
 
 Keep one interviewer so each answer can inform the next round. Look up cheap facts before asking. Delegate a bounded factual investigation when it saves time or avoids distracting the interviewer. Ask the user about unresolved choices that change the goal, acceptance or scope. If the request already settles those choices, extract the brief directly.
 
