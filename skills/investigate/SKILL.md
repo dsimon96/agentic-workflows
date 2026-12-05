@@ -17,4 +17,4 @@ For a consequential diagnosis, name the strongest competing explanation and the 
 
 - The brief states current behavior, at least one acceptance example, constraints and open questions.
 - Each claim is marked as observed fact, hypothesis or user preference.
-- The brief is in chat or the existing ticket or doc. An end-to-end run continues to design. A standalone run stops here.
+- The brief is in chat or the existing ticket or doc. An end-to-end run continues to the next stage on the route. A standalone run stops here.

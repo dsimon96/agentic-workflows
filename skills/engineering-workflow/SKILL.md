@@ -13,7 +13,7 @@ This workflow owns the run and takes precedence over session-start routing from 
 
 Before acting, recommend the smallest route to the endpoint. Name the task signal, the stages or skills to use, and the observation that would change the route. One sentence suffices for a routine patch. Use the [routing guidance](references/routing.md) when the task is uncertain, consequential or changes shape.
 
-A bounded patch with settled behavior and an existing public check enters at build. Skip optional plan review when direct verification covers the risk. **Required review** stays a prerequisite. A whole-workflow run on a working-tree patch ends with self-review.
+Behavior is settled only when the request, a record or an existing check states it. A fix that needs a rule the request leaves open, such as what counts as a duplicate, is a design choice. Put the options to the user before editing. A bounded patch with settled behavior and an existing public check enters at build. Skip optional plan review when direct verification covers the risk. **Required review** stays a prerequisite. A whole-workflow run on a working-tree patch ends with self-review.
 
 Reassess after a new reproduction, design fork, review finding or sign of tighter coupling. Explain route changes in chat. Bring a changed **material** tradeoff, or a conflict with an explicit user requirement, to the user.
 
