@@ -3,8 +3,18 @@
   "version": "0.8.0",
   "description": "Personal engineering skills for investigation, design, review, implementation, and self-review.",
   "author": {
-    "name": "Agentic Workflows"
+    "name": "David Simon",
+    "email": "D@vidSimon.tech"
   },
+  "homepage": "https://github.com/dsimon96/agentic-workflows",
+  "repository": "https://github.com/dsimon96/agentic-workflows",
+  "keywords": [
+    "engineering-workflow",
+    "agent-skills",
+    "code-review",
+    "software-design",
+    "subagents"
+  ],
   "experimental": {
     "evals": "evals/claude"
   }
