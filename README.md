@@ -54,61 +54,19 @@ For engineering changes where I want to agree on the design or review findings b
 
 pstack's session-start hook routes multi-file and design work to `poteto-mode`, but it gives user instructions and direct requests precedence. Either this line or an explicit request to use the workflow therefore settles which one routes. Inside a run, the workflow calls individual pstack skills and never loads `poteto-mode`.
 
-## Verified checks
+## What's in the library
 
-Build and self-review run the agreed checks through [`skills/build/scripts/verify`](skills/build/scripts/verify). It runs each check from the repository root, shows the output of failures, and ends with a line naming the tree id it ran on. A "checks pass" claim cites that line, and `verify --tree` shows whether it still covers the current code, so a result from before the last edit shows up as stale. The script needs only bash and git, and writes nothing to the repository or your environment. The library installs no hooks. Run `tests/verify_test.sh` to test the script.
+Each stage is a skill you can invoke on its own. The skill files own the rules, including which upstream skills each stage calls.
 
-## Stages
+- [engineering-workflow](skills/engineering-workflow/SKILL.md) routes a change through the stages and sets [interactive or full-auto mode](skills/engineering-workflow/references/terms.md), staffing and review rounds. Its references cover [coordination and resuming in a fresh session](skills/engineering-workflow/references/coordination.md) and [how it invokes upstream and user-invoked skills on each host](skills/engineering-workflow/references/dispatch.md).
+- [investigate](skills/investigate/SKILL.md) gathers facts, requirements and acceptance examples.
+- [design](skills/design/SKILL.md) scopes the design and brings you the material tradeoffs.
+- [compare](skills/compare/SKILL.md) weighs viable options, on its own or inside design.
+- [review-plan](skills/review-plan/SKILL.md) checks whether a plan is ready to hand off.
+- [build](skills/build/SKILL.md) implements in verified slices and runs the agreed checks through its [verify script](skills/build/scripts/verify).
+- [self-review](skills/self-review/SKILL.md) checks the finished change against its design and acceptance evidence.
 
-| Stage | Default | When to add depth |
-| --- | --- | --- |
-| [Investigate](skills/investigate/SKILL.md) | Gather facts, requirements and acceptance examples. | Use Matt Pocock's `diagnosing-bugs` for a hard repro or `research` for a bounded primary-source investigation. |
-| [Design](skills/design/SKILL.md) | Scope the design with Matt Pocock's `grilling`. The user chooses material tradeoffs. | Use pstack's `arena` when independent candidates could change the choice. The [compare](skills/compare/SKILL.md) helper also works on its own. |
-| [Design review and refinement](skills/review-plan/SKILL.md) | Read Google's `egm-review` in place and give it the target, exact mode, and permitted baseline for the smallest fresh review that answers the question. | Use `egm-resolve` where appropriate. Re-review after material refinements when the previous evidence no longer applies. |
-| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. When behavior can only be checked through a UI, CLI or service with no scripted driver, the workflow recommends pstack's `create-verification-skill` and asks before running it. Run `/to-tickets` or `/implement` yourself when their tracker and commit steps fit the scope. |
-| [Self-review](skills/self-review/SKILL.md) | Run pstack's `blast-radius` first when the change has callers outside the diff, then inspect the complete task diff and acceptance evidence. When the run used a design doc, check it for drift with EGM's `egm-drift-report`. | Use EGM Lite's standalone diff review for a fresh pass, Matt Pocock's `code-review` for spec and standards, or `thermos` (from pstack, or its own plugin on Cursor) for a deeper audit. |
-
-## Adapt the route as you learn
-
-The flowchart shows an end-to-end implementation request. If you invoke a stage directly, start there and stop at its handoff.
-
-```mermaid
-flowchart TD
-    Start(["engineering-workflow"])
-    Start -->|Full workflow| Investigate["`**Investigate**
-investigate
-Optional · diagnosing-bugs
-or research`"]
-    Investigate --> Design["`**Design**
-design · grilling if interactive
-Optional · compare, arena`"]
-    Design --> Review["`**Plan review if needed**
-review-plan · egm-review
-Optional · egm-resolve`"]
-    Review --> Build["`**Build and verify**
-build · tdd when needed or requested`"]
-    Build --> SelfReview["`**Self-review**
-self-review
-blast-radius when callers sit outside the diff
-Optional · egm-lite, code-review, or thermos
-egm-drift-report when a design doc was used`"]
-    SelfReview --> Done(["Deliver with verification results"])
-    Start -->|Bounded patch| Build
-```
-
-Take the bounded-patch route when behavior is settled, an existing public check reproduces the failure, and no plan review is required. Return to design if new evidence overturns a premise or reveals a behavior choice. When self-review leads to agreed fixes, return to build and rerun the affected checks. The agent explains material route changes in chat. [Routing guidance](skills/engineering-workflow/SKILL.md#recommend-a-route)
-
-When producing or refining a design document, the workflow uses pstack's `technical-writing` and `unslop`. It keeps the agreed requirements and evidence intact. [Design writing guidance](skills/design/references/writing.md)
-
-On Cursor, configure arena runners and the cross-judge pool through pstack's `setup-pstack`. You can also request models for one run when Cursor's native subagent dispatch accepts them. EGM Goldfish model selection on Cursor is deferred. [Cursor arena settings](skills/compare/references/cursor-arena.md)
-
-## Interaction and review rounds
-
-In **interactive mode**, the agent brings you design choices and batches of material findings from design review and self-review. You decide how to handle the follow-ups. An end-to-end request allows routine stage transitions within scope. Named endpoints and explicit checkpoints still apply.
-
-Both review stages can run multiple rounds. After an agreed fix, repeat the affected review or check when it could change the verdict. Carry forward resolved findings and stop when required evidence covers the current revision and remaining findings have a disposition.
-
-Use **full-auto** explicitly for bounded work. The agent scopes from the existing request and evidence, applies fixes within agreed behavior, and pauses for consequential choices the brief leaves open. Each review stage starts with one pass and can use one targeted follow-up unless you set another round budget. You can request solo staffing separately. Required independent review remains pending if the host cannot supply fresh context.
+The library installs no hooks.
 
 ## Examples
 
@@ -117,16 +75,6 @@ Use **full-auto** explicitly for bounded work. The agent scopes from the existin
 - “Review this plan for handoff. Give the revised plan a second pass if we change the recovery contract.”
 - “Run full-auto on this bounded patch, solo. Keep the result in the working tree.”
 
-## Resume a workflow
+## Develop the library
 
-Carry working context in chat. For a new session, point to the existing design doc, Linear ticket or upstream report. Record only missing facts that affect what the next session can do. Verify review evidence against the current revision and ask when a material decision is still pending. [Resume guidance](skills/engineering-workflow/references/coordination.md#resume-in-a-fresh-session)
-
-## Why the stages use different coordination
-
-Agent Management Science experiments found that more peer communication increased agreement on both correct and incorrect answers, and that the better team structure varied by task. This workflow uses isolated proposals for uncertain design forks, shared context for coupled implementation, and fresh reviewers when independence would answer a distinct question. The defaults are engineering judgments. Adjust each stage against observed defects, rework, elapsed time and cost. [AMS research](https://agent-sciences.org/blog/ams/)
-
-Reassess coordination when new evidence changes the question or the work becomes coupled. Keep a viable alternative and the evidence that would reopen it when that could save later work. For a subtle correctness risk, a fresh reviewer can derive holdout scenarios from requirements before seeing the diff, run them, and show the implementer only the ones that fail. [Coordination guidance](skills/engineering-workflow/references/coordination.md)
-
-Use the [conformance replays](evals/README.md) to compare workflow versions across harnesses. Record whether the run simulated provider behavior or exercised live calls. On Claude Code, the cases in `evals/claude/` check observable behavior with `claude plugin eval`. Each run makes real model calls, so run them when you choose to spend that.
-
-The library invokes upstream skills in place. Qualify names when the host offers them. Matt Pocock and pstack both publish `tdd`. Check the provider's delivery behavior before invocation. For example, `to-spec` publishes to the issue tracker and `implement` commits and calls code review. It never calls a user-invoked skill, one that sets `disable-model-invocation: true`, through the Skill tool. For Matt Pocock's `to-spec`, `to-tickets` and `implement`, it asks you to run the slash command. It reads EGM skills from EGM's install root and follows them in the lead conversation. It does the same for any other provider skill the host marks user-invoked, which on Cursor includes most of pstack and the separate `thermos` plugin. [EGM rule](skills/engineering-workflow/references/dispatch.md#run-egm-skills) [Matt Pocock's skills](https://www.aihero.dev/skills), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Google EGM](https://egm.dev/).
+Run `tests/verify_test.sh` to test the verify script. [`evals/README.md`](evals/README.md) covers the conformance replays and the upstream check. The Claude Code cases in `evals/claude/` make real model calls, so run them when you choose to spend that.
