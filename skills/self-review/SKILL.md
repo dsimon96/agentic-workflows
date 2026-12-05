@@ -6,7 +6,7 @@ description: Inspect the completed change against its design and acceptance evid
 # Self-review
 
 1. Collect the task's complete diff from the implementation baseline: staged, unstaged, committed and new files.
-2. If the diff changes a shared interface, a public API or code with callers outside the diff, call the Skill tool with "blast-radius" (pstack's) now, before reviewing the diff. Its run on real callers is the check, and a manual caller search does not replace it. A contained patch with a direct public check skips this step. Blast-radius findings go through the finding handling below.
+2. If the diff changes a shared interface, a public API or code with callers outside the diff, run pstack's `blast-radius` now, before reviewing the diff. Call the Skill tool with "blast-radius", or read it in place where the host makes it [user-invoked](../engineering-workflow/references/dispatch.md#run-other-user-invoked-skills), as Cursor does. Its run on real callers is the check, and a manual caller search does not replace it. A contained patch with a direct public check skips this step. Blast-radius findings go through the finding handling below.
 3. Review the diff against the originating scope and acceptance examples, so follow-up ideas stay separate from defects. Check the normal entry point, regression evidence and existing behavior. Check each explicit constraint from the request or route against the diff and the commands run.
 
 ## Choose the reviewer
@@ -15,7 +15,7 @@ The implementation owner leads, in the lead's context for **[solo](../engineerin
 
 - Fresh diff review: Google's `egm-lite` standalone diff review, as the [EGM rule](../engineering-workflow/references/dispatch.md#run-egm-skills) describes.
 - Separate standards and spec passes: Matt Pocock's `code-review`.
-- Deep bug and code-quality audit: pstack's `thermos`.
+- Deep bug and code-quality audit: `thermos`, from pstack on Claude Code and from its own `thermos` plugin on Cursor.
 
 In **full-auto**, pick one whose gates fit the scope. Independent review follows the [dispatch rules](../engineering-workflow/references/dispatch.md). Give a fresh reviewer the requirement and artifact, and withhold the author's explanation until it returns a case the lead can check.
 

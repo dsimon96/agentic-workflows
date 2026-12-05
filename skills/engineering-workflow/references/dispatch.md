@@ -23,6 +23,12 @@ Locate the root per host. Don't guess a cache path or pick one of several instal
 - **Codex.** Use the absolute `SKILL.md` path from the installed skill inventory. The root is three directories above it. Codex plugins ship no agents, so the fallback is a fresh `spawn_agent` child, as in the Codex adapter below. Give it the absolute path of the persona file, for example `agents/design_critic.md` for design critique.
 - **Cursor.** Use the installed EGM package root. EGM's Cursor reviewers are named without a prefix (`egm-design`), and each one needs an absolute `EGM_ROOT: <root>` line in its task, so the fallback also needs the root.
 
+## Run other user-invoked skills
+
+Before calling the Skill tool for a provider skill, check whether the installed copy sets `disable-model-invocation: true`. If it does, find that plugin's root as for EGM above, read `<root>/skills/<skill>/SKILL.md` and follow it in the lead conversation, resolving its references against the skill's own directory. If the root can't be found, report that provider's check as unchecked. Skills that commit, publish or write project files still go to the user first, as their stage says.
+
+On Cursor this covers nearly all of pstack, including `arena`, `blast-radius`, `technical-writing`, `unslop`, `tdd` and `create-verification-skill`. `setup-pstack` is the exception. Cursor also ships `thermos` as its own `thermos` plugin, not inside pstack, and its skills set the same flag.
+
 ## Host adapters
 
 **Claude Code.** Dispatch `agentic-workflows:workflow-reviewer` for fresh review or requirements-only derivation, and `agentic-workflows:workflow-scout` for a bounded factual question. Name the agent type on every call. A named agent starts fresh, while an unnamed fork inherits the lead conversation. Put only authorized inputs in the brief. The scout runs in the background. `isolation: "worktree"` branches from the remote default branch unless `worktree.baseRef` is `"head"`, so for a writer that builds on unpushed commits, create its worktree from HEAD and name that commit in the brief. For per-role models, follow pstack's `setup-pstack` sheet when installed.
