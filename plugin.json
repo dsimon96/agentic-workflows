@@ -1,6 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentic-workflows",
-  "version": "0.5.0",
-  "description": "Personal engineering skills for investigation, design, review, implementation, and self-review."
+  "version": "0.6.0",
+  "description": "Personal engineering skills for investigation, design, review, implementation, and self-review.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Agentic Workflows",
+        "shortDescription": "Personal engineering skills",
+        "category": "Productivity"
+      }
+    }
+  }
 }

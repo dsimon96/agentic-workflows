@@ -17,16 +17,22 @@ claude plugin install agentic-workflows@agentic-workflows-local
 
 ### Codex
 
-Register the same local marketplace and install the plugin. In Codex desktop, you can also select **Agentic Workflows** from the registered marketplace in the Plugins Directory. Start a new session and select `engineering-workflow` from the skill picker. [Codex plugin docs](https://developers.openai.com/plugins/build/plugins)
+Register the same local marketplace and install the plugin. Codex reads the root `plugin.json`, an [Agent Plugins](https://agent-plugins.org/) manifest whose `extensions."com.openai"` block holds the Codex display settings. In the ChatGPT desktop app, you can also select **Agentic Workflows** from the registered marketplace in the Plugins Directory. Start a new session and select `engineering-workflow` from the skill picker. [Codex plugin docs](https://developers.openai.com/plugins/build/plugins)
 
 ```sh
 codex plugin marketplace add /path/to/agentic-workflows
 codex plugin add agentic-workflows@agentic-workflows-local
 ```
 
+Codex plugins can't install agent roles, so the workflow needs no `.codex/agents/` files. It spawns a fresh child without the lead's history and tells it to read the plugin's reviewer or scout file. Children inherit your sandbox and approval settings. [Codex subagents](https://developers.openai.com/codex/subagents)
+
 ### Cursor
 
-Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing this package. For a project-local install, copy the eight skill folders into `.cursor/skills/` and the two Markdown files from `adapters/cursor/agents/` into `.cursor/agents/`. Open a new Agent chat and select `engineering-workflow`. The lead returns worker findings in that chat. [Cursor plugin reference](https://cursor.com/docs/plugins/building) · [Cursor subagents](https://cursor.com/docs/agent/subagents)
+Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing this package. It loads the eight skills and the same `workflow-reviewer` and `workflow-scout` agents from `agents/` that Claude Code uses. To test it locally, copy the package into `~/.cursor/plugins/local/agentic-workflows` and reload the window. For a project-local install without the plugin, copy the eight skill folders into `.cursor/skills/` and the two Markdown files from `agents/` into `.cursor/agents/`. Open a new Agent chat and select `engineering-workflow`. The lead returns worker findings in that chat. [Cursor plugin reference](https://cursor.com/docs/plugins/building) · [Cursor subagents](https://cursor.com/docs/agent/subagents)
+
+The package also has a root `plugin.json` for Codex. Cursor's docs don't say which manifest wins when both are present. If **Customize** shows the skills but not the two agents, Cursor has loaded the root manifest. Use the project-local install for the agents in that case.
+
+For a required independent review, the workflow can run the reviewer on a model from a different vendor than the lead's. It takes that model from the cross-judge pool in pstack's `setup-pstack` sheet, or from a model you name for the run. Third-party models bill as third-party usage, so without either the reviewer inherits the lead's model.
 
 ### Other Agent Skills harnesses
 
