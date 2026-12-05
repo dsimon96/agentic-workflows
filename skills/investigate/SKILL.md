@@ -5,12 +5,16 @@ description: Gather facts and requirements for an engineering change. Use when t
 
 # Investigate
 
-Start with the request, relevant issue and project decisions. Inspect the normal entry point, callers and existing checks. Record what happens today, examples of the intended behavior, constraints and the open questions evidence could not settle. Distinguish observed facts from hypotheses and user preferences.
+Start from the request, issue and project decisions. Inspect the normal entry point, callers and existing checks. Ask when a missing fact blocks progress. Shared terms are defined in the [workflow terms](../engineering-workflow/references/terms.md).
 
-Use Matt Pocock's installed `diagnosing-bugs` for a hard failure that needs a repeatable signal. Use his `research` for a bounded primary-source question when its fresh worker and notes fit the task. Prefer one lead where the same files or observations inform multiple questions. Delegate a distinct factual branch when it is worth the coordination and allowed by the scope.
+- Hard failure needing a repeatable signal: Matt Pocock's `diagnosing-bugs`.
+- Bounded primary-source question: his `research`, when its fresh worker and notes fit.
+- Two separate sources that could each change the decision: investigate one and send a scout to the other under the [dispatch rules](../engineering-workflow/references/dispatch.md). Otherwise keep one lead.
 
-When separate sources can change the next decision and the lead can investigate one while a scout examines the other, dispatch under the [workflow staffing rules](../engineering-workflow/references/dispatch.md).
+For a consequential diagnosis, name the strongest competing explanation and the cheapest observation that separates it. Independent investigators fit when they can test distinct hypotheses. Collect their predictions first, then share observations such as traces and ask what each hypothesis still predicts. Coupled follow-up goes back to one lead.
 
-For a consequential diagnosis, name the strongest competing explanation and the cheapest observation that would distinguish it. Use independent investigators when they can form distinct hypotheses or gather separable evidence. Collect their initial predictions before sharing interpretations. At a checkpoint, share observations such as traces or reproduction results, then ask what each hypothesis still predicts. Bring coupled follow-up work back to one lead when each test depends on the previous result.
+## Done when
 
-Return the brief in chat or reuse the existing ticket or doc. Continue into design when authorized by the workflow. Ask during investigation when a missing fact blocks responsible progress. A standalone investigation ends with the brief and remaining questions.
+- The brief states current behavior, at least one acceptance example, constraints and open questions.
+- Each claim is marked as observed fact, hypothesis or user preference.
+- The brief is in chat or the existing ticket or doc. An end-to-end run continues to design. A standalone run stops here.

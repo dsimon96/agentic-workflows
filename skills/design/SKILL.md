@@ -1,16 +1,30 @@
 ---
 name: design
-description: Scope and choose an engineering design. Use Matt Pocock's grilling for interactive design and pstack's arena when independent alternatives could expose a consequential tradeoff.
+description: Scope and choose an engineering design. Use when a user choice would change behavior, scope or acceptance. Interviews with Matt Pocock's grilling, and uses pstack's arena when independent alternatives could expose a consequential tradeoff.
 ---
 
 # Design
 
-Start from the investigation brief or the supplied requirements. In interactive mode, call the Skill tool with "grilling" (Matt Pocock's) and pass the brief and the decisions already settled. The local [clarify helper](../clarify/SKILL.md) can carry the interview. Solve factual questions with repo evidence or a focused probe. Put material preferences and design choices to the user.
+Start from the investigation brief or supplied requirements. Answer factual questions from the repository or a focused probe before asking. If the request settles every **[material](../engineering-workflow/references/terms.md)** choice, write the brief directly.
 
-Use the local [compare helper](../compare/SKILL.md) for experiments and alternatives. Start with a direct check for a reversible choice. Invoke pstack's installed `arena` when independent exploration could change a consequential decision or the user requests it. Give candidates the same assumptions and acceptance example. Use a tracer bullet when it could distinguish runtime behavior. Return the alternatives, decisive evidence, cost and remaining uncertainty. In interactive mode, the user chooses.
+## Settle intent
 
-In full-auto, scope from the ticket, repo and acceptance evidence. State working assumptions and select against the established constraints. Ask when the brief leaves a consequential product or architecture preference unsettled. Honor required independent comparison. Label a direct comparison as same-context when independence was optional.
+In interactive mode, call the Skill tool with "grilling" (Matt Pocock's), passing the brief and settled decisions. When the user wants decisions recorded in project docs, also call it with "domain-modeling". The user-invoked `grill-with-docs` runs the same pair. One interviewer asks, so each answer shapes the next question. Put each material choice to the user with options, a recommendation and consequences.
 
-When review or implementation disproves a premise, identify which requirements and assumptions still hold. Check retained alternatives against the new evidence before spending another round on the current approach. If the failed premise was shared, investigate it again. Bring a changed tradeoff to the user in interactive mode and preserve the outcome with the existing design.
+In **full-auto**, scope from the ticket, repository and acceptance evidence, state assumptions, and choose within established constraints. Ask about an open consequential product or architecture preference.
 
-Explain the chosen behavior, tradeoff, implementation outline and verification seam. Use chat or the existing plan or Linear ticket. When producing a design document, follow the [design writing guidance](references/writing.md). Invoke pstack's `technical-writing` before drafting and `unslop` before handing off or publishing. Matt Pocock's `to-spec` is user-invoked, so when its issue publication is authorized, apply the writing passes and then tell the user to run `/to-spec`. Don't invoke it yourself. For a local plan headed to EGM, write an Implementation Plan section so the provider can identify the review boundary. Move into the intended review within the agreed scope. A standalone design ends with the selected design or the decision still needed.
+## Compare alternatives
+
+Use the [compare helper](../compare/SKILL.md): a direct check for a reversible choice, pstack's `arena` when independent exploration could change a consequential decision or the user asks. In interactive mode the user chooses. If a premise later fails, follow [when a premise fails](../engineering-workflow/references/coordination.md#when-a-premise-fails).
+
+## Write the design
+
+State the chosen behavior, tradeoff, implementation outline and verification seam in chat or the existing plan or ticket. For a document, follow the [writing guidance](references/writing.md). Matt Pocock's `to-spec` is user-invoked. When publishing the issue is in **delivery scope**, apply the writing passes and ask the user to run `/to-spec`.
+
+## Done when
+
+- Agreed behavior, at least one acceptance example, constraints and a verification seam are written down.
+- The user chose each material tradeoff, or full-auto assumptions are stated.
+- Any remaining choice names its owner.
+- A local plan headed to EGM has one `## Implementation Plan` section.
+- An end-to-end run moves to plan review. A standalone run stops here.

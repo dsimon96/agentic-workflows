@@ -1,6 +1,6 @@
 # Route the work from evidence
 
-Look at scope clarity, available verification, the cost of a wrong decision, and which parts depend on one another. Choose a route for the work you can see now.
+Weigh scope clarity, available verification, the cost of a wrong decision and dependencies. Route the work you can see now.
 
 | What the evidence shows | Recommend | Reassess when |
 | --- | --- | --- |
@@ -10,6 +10,4 @@ Look at scope clarity, available verification, the cost of a wrong decision, and
 | A selected design is costly to reverse, needs handoff, or has a specific unresolved risk. | Choose the EGM mode for comprehension, design critique, or implementation readiness. | A revision changes the review basis or a new finding changes the design. |
 | Several implementation slices have stable interfaces and independent checks. | Use isolated owners and one integrator. | A shared contract starts changing, or the isolated checks miss an integrated behavior. |
 
-For example, a retry patch can start at build if a test establishes the agreed outcome. If the test exposes a new decision about how to handle a partial commit, return to design and bring that decision to the user. Run a comparison only when different designs could change the choice.
-
-Honor the user's endpoint, explicit stage requests, coordination limits, and required independent work. Full-auto can change the route within delegated scope. It still surfaces material choices the brief leaves open. Keep route explanations in chat and reuse existing artifacts for a resume.
+Example: a retry patch starts at build when a test pins the agreed outcome. If the test exposes a partial-commit recovery choice, return to design and bring the choice to the user.
