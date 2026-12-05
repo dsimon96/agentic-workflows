@@ -1,7 +1,8 @@
 {
   "name": "agentic-workflows-local",
   "owner": {
-    "name": "Agentic Workflows"
+    "name": "David Simon",
+    "email": "D@vidSimon.tech"
   },
   "plugins": [
     {
