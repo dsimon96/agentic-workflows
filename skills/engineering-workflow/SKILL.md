@@ -7,7 +7,7 @@ description: Use when the user asks to carry an engineering change through multi
 
 Bold terms are defined in [terms](references/terms.md). Identify the requested endpoint, **delivery scope** and current decision. Read the selected stage before opening its providers. Invoke upstream skills through the host's skill invocation, or read their installed entry point in place so their resources resolve. Qualify provider names that collide.
 
-This workflow owns the run and takes precedence over session-start routing from other plugins, such as pstack's. Invoke the individual pstack skills a stage names. Never load `poteto-mode`, because its worker rules replace this workflow's interaction policy.
+This workflow owns the run and takes precedence over session-start routing from other plugins, such as pstack's. Invoke the individual pstack skills a stage names, reading a [user-invoked](references/dispatch.md#run-other-user-invoked-skills) one in place. Never load `poteto-mode`, because its worker rules replace this workflow's interaction policy.
 
 ## Recommend a route
 
