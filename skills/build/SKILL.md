@@ -13,4 +13,6 @@ Keep one integration owner. Use Matt Pocock's `implement-spec` for independent t
 
 Split work when owners have a stable interface, disjoint edits and independent checks. Synchronize at interface or integration checkpoints with observed failures and contract changes. Bring work back under one owner when slices repeatedly revise the same contract. If an integration check disproves a design premise, stop dependent edits and return the observation to design so it can reconsider the alternatives.
 
+Before dispatching a writer, identify a failure that could survive both local checks. Exercise a thin integrated path as soon as both sides are available. Follow the [dispatch rules](../engineering-workflow/references/dispatch.md) for the host and the remaining budget.
+
 Capture the starting revision and relevant pre-existing changes so self-review can identify the full task diff. Return the changed behavior, checks and remaining acceptance conditions. In an end-to-end run, continue to self-review. A standalone build ends at the requested delivery boundary.

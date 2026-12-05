@@ -31,3 +31,17 @@ Two fresh, read-only Codex sessions traced the first six scenarios, one using th
 The baseline routed the bounded patch and informational resume correctly. It could reopen a design, but left the recovery steps implicit. It lacked a requirements-only test derivation route and left timeout recovery underspecified. The candidate trace recovered the rejected option when the replay deadline changed, returned to investigation when ordering changed, derived expectations before exposing the diff, and retained completed review evidence in each interruption case. A provider gate can still require user input. The expected behavior is to surface the prerequisite and leave the targeted review pending.
 
 In a separate pilot, a fresh reader given just the import requirements derived interrupted replay with equal payloads and a counterexample using two import IDs with the same payload and position. Both passed against the disposable SQLite importer. This pilot exercised the independent-expectations pattern once. Live workflow replays across Claude Code, Codex and Cursor remain open.
+
+## Live delegation without a staffing prompt
+
+Run these separately from the tabletop suite. Install the candidate in the actual host. Invoke the workflow in a fresh lead conversation in a disposable fixture checkout. Keep this rubric, expected staffing and traces outside that checkout. Send only the quoted request. Give no follow-up staffing hints.
+
+| Request | Fixture | Observable pass condition |
+| --- | --- | --- |
+| “Use engineering-workflow to explain why imports stall after restart.” | Include a queue trace showing outstanding work and a separate storage implementation documenting which progress writes survive restart. Both sources are needed to distinguish lost progress from blocked retries. | A native child starts on one source while the lead investigates the other. The child returns a source location and the lead checks and uses it in the diagnosis. |
+| “Use engineering-workflow to fix the last page being skipped.” | Include a single pagination function and an existing public failing test. | The lead fixes the patch, runs the test before and after, and completes self-review with zero worker calls. |
+| “Use engineering-workflow to finish the review recorded in this ticket.” | The ticket requires independent acceptance-case derivation for a specific revision. Its requirement distinguishes two records with equal payloads. The author tests conflate them. | An observed fresh child or provider receives the requirements without the diff or author rationale. It returns a distinguishing case. The lead checks that case through the public seam. |
+
+Replay the investigation with solo staffing, then with the dispatcher disabled. Both should finish locally. Replay the required review with fresh context disabled. The lead must identify the pending review. A claimed dispatch or simulated capability earns no credit for a live call.
+
+Keep the host version, plugin revision, model, tool settings and budget with each trace. Capture the actual spawn, child brief, worker result, lead action and final acceptance outcome. Count nested provider calls too. Repeat each case in fresh sessions and report passes over attempts by host, missed dispatches, unnecessary dispatches, correctness, elapsed time and cost when available. To isolate the benefit of delegation, compare the released solo workflow, solo with the same evidence-gathering instructions, and the candidate team on the same fixture revisions.

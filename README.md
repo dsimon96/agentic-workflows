@@ -24,6 +24,10 @@ codex plugin marketplace add /path/to/agentic-workflows
 codex plugin add agentic-workflows@agentic-workflows-local
 ```
 
+### Cursor
+
+Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing this package. For a project-local install, copy the eight skill folders into `.cursor/skills/` and the two Markdown files from `adapters/cursor/agents/` into `.cursor/agents/`. Open a new Agent chat and select `engineering-workflow`. The lead returns worker findings in that chat. [Cursor plugin reference](https://cursor.com/docs/plugins/building) · [Cursor subagents](https://cursor.com/docs/agent/subagents)
+
 ### Other Agent Skills harnesses
 
 Import or copy the eight folders in `skills/` into the same skills directory recognized by your harness. Keep their folder names and contents, including `engineering-workflow/references/`, intact so relative links work. Start with `engineering-workflow`. Hosts that support the [Agent Plugins format](https://agent-plugins.org/) can use the root `plugin.json`.

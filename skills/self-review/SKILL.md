@@ -11,6 +11,8 @@ The implementation owner leads the default review. For a fresh pass, invoke Goog
 
 In full-auto, choose a review route whose input and decision gates fit the agreed scope. Keep the implementer's self-review in the lead context for solo work. A completed provider report supplies evidence for the workflow's finding decisions.
 
+For independent work apply the [dispatch rules](../engineering-workflow/references/dispatch.md), including provider-internal staffing. Give an ordinary fresh diff reviewer the requirement and artifact first. Withhold the author's explanation until the reviewer returns a case the lead can check.
+
 For a correctness-sensitive change where the implementation and its tests could share an assumption, pilot independent test derivation. Give a fresh reviewer only the agreed behavior, permitted fixtures and the question to resolve. Ask for expected outcomes and a counterexample before revealing the diff or the author's tests. Have the lead check those expectations against the implementation through a public seam. If fresh context is unavailable, label any same-context derivation and keep required independence pending.
 
 ## Findings and follow-up
