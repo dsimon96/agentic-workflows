@@ -5,11 +5,9 @@ description: Inspect the completed change against its design and acceptance evid
 
 # Self-review
 
-Review the task's complete diff from the implementation baseline: staged, unstaged, committed and new files. Judge it against the originating scope and acceptance examples, so follow-up ideas stay separate from defects. Check the normal entry point, regression evidence and existing behavior.
-
-## Check the blast radius
-
-Before reviewing the diff, call the Skill tool with "blast-radius" (pstack's) when the change touches a shared interface, a public API or code with callers outside the diff. A contained patch with a direct public check goes straight to the diff review. Blast-radius findings go through the same finding handling as the diff review.
+1. Collect the task's complete diff from the implementation baseline: staged, unstaged, committed and new files.
+2. If the diff changes a shared interface, a public API or code with callers outside the diff, call the Skill tool with "blast-radius" (pstack's) now, before reviewing the diff. Its run on real callers is the check, and a manual caller search does not replace it. A contained patch with a direct public check skips this step. Blast-radius findings go through the finding handling below.
+3. Review the diff against the originating scope and acceptance examples, so follow-up ideas stay separate from defects. Check the normal entry point, regression evidence and existing behavior.
 
 ## Choose the reviewer
 
