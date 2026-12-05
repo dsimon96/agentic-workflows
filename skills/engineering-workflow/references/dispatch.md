@@ -11,11 +11,11 @@ Brief each worker with a question, a revision or working-tree scope, permitted a
 
 ## Run EGM skills
 
-EGM skills set `disable-model-invocation: true`, so on Claude Code and Cursor only the user can start one with its slash command. Codex doesn't block them, but the same steps apply on every host. Never call the Skill tool for `egm-review`, `egm-resolve`, `egm-lite` or any other EGM skill.
+EGM skills set `disable-model-invocation: true`, so on Claude Code and Cursor only the user can start one with its slash command. Codex doesn't block them, but the same steps apply on every host. Never call the Skill tool for `egm-review`, `egm-resolve`, `egm-lite`, `egm-drift-report` or any other EGM skill.
 
 1. Find EGM's install root. Read `<root>/skills/<skill>/SKILL.md` and follow it in the lead conversation. Wherever it or a file it references says `${CLAUDE_PLUGIN_ROOT}`, use EGM's root, not this plugin's. Resolve its `references/` against the skill's own directory.
 2. If the root can't be found, a focused plan review can still run. Dispatch EGM's matching reviewer agent by name with the target plan, the permitted baseline and the review question: comprehension to `egm-comprehension`, design critique to `egm-design`, and implementation readiness to `egm-implementation-readiness`.
-3. `egm-lite` has no agent fallback. If neither route works, keep a required review pending.
+3. `egm-lite` and `egm-drift-report` have no agent fallback. If neither route works, keep a required review pending, and report drift as unchecked.
 
 Locate the root per host. Don't guess a cache path or pick one of several installed copies.
 

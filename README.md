@@ -55,8 +55,8 @@ pstack's session-start hook routes multi-file and design work to `poteto-mode`, 
 | [Investigate](skills/investigate/SKILL.md) | Gather facts, requirements and acceptance examples. | Use Matt Pocock's `diagnosing-bugs` for a hard repro or `research` for a bounded primary-source investigation. |
 | [Design](skills/design/SKILL.md) | Scope the design with Matt Pocock's `grilling`. The user chooses material tradeoffs. | Use pstack's `arena` when independent candidates could change the choice. The [compare](skills/compare/SKILL.md) helper also works on its own. |
 | [Design review and refinement](skills/review-plan/SKILL.md) | Read Google's `egm-review` in place and give it the target, exact mode, and permitted baseline for the smallest fresh review that answers the question. | Use `egm-resolve` where appropriate. Re-review after material refinements when the previous evidence no longer applies. |
-| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. Run `/to-tickets` or `/implement` yourself when their tracker and commit steps fit the scope. |
-| [Self-review](skills/self-review/SKILL.md) | Inspect the complete task diff and acceptance evidence. | Use EGM Lite's standalone diff review for a fresh pass, Matt Pocock's `code-review` for spec and standards, or pstack's `thermos` for a deeper audit. |
+| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. When behavior can only be checked through a UI, CLI or service with no scripted driver, the workflow recommends pstack's `create-verification-skill` and asks before running it. Run `/to-tickets` or `/implement` yourself when their tracker and commit steps fit the scope. |
+| [Self-review](skills/self-review/SKILL.md) | Run pstack's `blast-radius` first when the change has callers outside the diff, then inspect the complete task diff and acceptance evidence. When the run used a design doc, check it for drift with EGM's `egm-drift-report`. | Use EGM Lite's standalone diff review for a fresh pass, Matt Pocock's `code-review` for spec and standards, or pstack's `thermos` for a deeper audit. |
 
 ## Adapt the route as you learn
 
@@ -79,7 +79,9 @@ Optional · egm-resolve`"]
 build · tdd when needed or requested`"]
     Build --> SelfReview["`**Self-review**
 self-review
-Optional · egm-lite, code-review, or thermos`"]
+blast-radius when callers sit outside the diff
+Optional · egm-lite, code-review, or thermos
+egm-drift-report when a design doc was used`"]
     SelfReview --> Done(["Deliver with verification results"])
     Start -->|Bounded patch| Build
 ```

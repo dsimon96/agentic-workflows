@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Copies installed upstream plugins into the eval cases that load them next to
-# this plugin. `claude plugin eval` loads a case's extra plugins only from a
-# subdirectory of that case, so each case points at its own .deps/<name>, which
-# git ignores. Rerun after updating either plugin.
+# Copies installed upstream plugins (egm, mattpocock-skills, pstack) into the
+# eval cases that load them next to this plugin. `claude plugin eval` loads a
+# case's extra plugins only from a subdirectory of that case, so each case points
+# at its own .deps/<name>, which git ignores. Rerun after updating any of them.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 list="$(claude plugin list --json)"
-for pair in plan-review-reads-egm-in-place:egm interactive-design-uses-grilling:mattpocock-skills; do
+for pair in plan-review-reads-egm-in-place:egm self-review-reads-egm-drift-in-place:egm \
+    interactive-design-uses-grilling:mattpocock-skills \
+    blast-radius-on-shared-interface:pstack contained-patch-skips-blast-radius:pstack; do
   case_dir="$here/${pair%%:*}" name="${pair#*:}"
   deps="$case_dir/.deps"
   root="$(printf '%s' "$list" | python3 -c '
