@@ -8,7 +8,7 @@ Use the repository root or the extracted package directory. The same eight skill
 
 ### Claude Code
 
-Load the package for one session with `claude --plugin-dir /path/to/agentic-workflows`. For a persistent install, register the local marketplace and install the plugin. Start with `/agentic-workflows:engineering-workflow`. [Claude Code marketplace docs](https://code.claude.com/docs/en/plugins/create-marketplace)
+Load the package for one session with `claude --plugin-dir /path/to/agentic-workflows`. For a persistent install, register the local marketplace and install the plugin. Start with `/agentic-workflows:engineering-workflow`. The plugin also installs two subagents, `workflow-reviewer` and `workflow-scout`, which the workflow dispatches by name so that review and fact-finding start without the lead's conversation. [Claude Code marketplace docs](https://code.claude.com/docs/en/plugins/create-marketplace)
 
 ```sh
 claude plugin marketplace add /path/to/agentic-workflows
@@ -32,6 +32,16 @@ Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing th
 
 Import or copy the eight folders in `skills/` into the same skills directory recognized by your harness. Keep their folder names and contents, including `engineering-workflow/references/`, intact so relative links work. Start with `engineering-workflow`. Hosts that support the [Agent Plugins format](https://agent-plugins.org/) can use the root `plugin.json`.
 
+## Make it the default
+
+The library never invokes itself. Its skills load when you name them or when a request matches a skill's description. To route engineering work through the workflow by default, add a line like this to your user-level `AGENTS.md` (Codex, Cursor) or `CLAUDE.md` (Claude Code), or to a project's copy:
+
+```md
+For engineering changes where I want to agree on the design or review findings before code lands, use the agentic-workflows `engineering-workflow` skill. It routes the work; pstack, Matt Pocock and EGM skills are providers inside its stages.
+```
+
+pstack's session-start hook routes multi-file and design work to `poteto-mode`, but it gives user instructions and direct requests precedence. Either this line or an explicit request to use the workflow therefore settles which one routes. Inside a run, the workflow calls individual pstack skills and never loads `poteto-mode`.
+
 ## Stages
 
 | Stage | Default | When to add depth |
@@ -39,7 +49,7 @@ Import or copy the eight folders in `skills/` into the same skills directory rec
 | [Investigate](skills/investigate/SKILL.md) | Gather facts, requirements and acceptance examples. | Use Matt Pocock's `diagnosing-bugs` for a hard repro or `research` for a bounded primary-source investigation. |
 | [Design](skills/design/SKILL.md) | Scope the design with Matt Pocock's `grill-me`. The user chooses material tradeoffs. | Use pstack's `arena` when independent candidates could change the choice. The [clarify](skills/clarify/SKILL.md) and [compare](skills/compare/SKILL.md) helpers also work on their own. |
 | [Design review and refinement](skills/review-plan/SKILL.md) | Give Google's `egm-review` the target, exact mode, and permitted baseline for the smallest fresh review that answers the question. | Use `egm-resolve` where appropriate. Re-review after material refinements when the previous evidence no longer applies. |
-| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. Use `implement-spec` when independent tickets and its delivery steps fit the scope. |
+| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. Use `to-tickets` and `implement` when their tracker and commit steps fit the scope. |
 | [Self-review](skills/self-review/SKILL.md) | Inspect the complete task diff and acceptance evidence. | Use EGM Lite's standalone diff review for a fresh pass, Matt Pocock's `code-review` for spec and standards, or pstack's `thermos` for a deeper audit. |
 
 ## Adapt the route as you learn
@@ -99,6 +109,6 @@ Agent Management Science experiments found that more peer communication increase
 
 Reassess coordination when new evidence changes the question or the work becomes coupled. Keep a viable alternative and the evidence that would reopen it when that could save later work. For a subtle correctness risk, a fresh reviewer can derive expected behavior from requirements before seeing the diff. [Coordination guidance](skills/engineering-workflow/references/coordination.md)
 
-Use the [conformance replays](evals/README.md) to compare workflow versions across harnesses. Record whether the run simulated provider behavior or exercised live calls.
+Use the [conformance replays](evals/README.md) to compare workflow versions across harnesses. Record whether the run simulated provider behavior or exercised live calls. On Claude Code, the cases in `evals/claude/` check observable behavior with `claude plugin eval`. Each run makes real model calls, so run them when you choose to spend that.
 
 The library invokes upstream skills in place. Qualify names when the host offers them. Matt Pocock and pstack both publish `tdd`. Check the provider's delivery behavior before invocation. For example, `to-spec` publishes to the issue tracker and `implement` commits and calls code review. [Matt Pocock's skills](https://www.aihero.dev/skills), [pstack](https://github.com/cursor/plugins/tree/main/pstack), [Google EGM](https://egm.dev/).
