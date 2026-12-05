@@ -31,7 +31,11 @@ print(roots[0])
   python3 - "$here/../upstream.json" "$root" "$name" <<'PY'
 import json, pathlib, sys
 manifest, root, name = sys.argv[1:]
-installed = "v" + json.loads(pathlib.Path(root, ".claude-plugin/plugin.json").read_text())["version"]
+try:
+    installed = "v" + json.loads(pathlib.Path(root, ".claude-plugin/plugin.json").read_text())["version"]
+except (OSError, ValueError, KeyError):
+    print(f"warning: can't read the installed {name} version")
+    sys.exit()
 tested = [u["tested"] for u in json.loads(pathlib.Path(manifest).read_text())["upstreams"]
           if u.get("plugin") == name and u.get("tested")]
 if installed not in tested:

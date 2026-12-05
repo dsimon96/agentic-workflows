@@ -28,4 +28,5 @@ jobs:
         run: python3 evals/check-upstream.py --tested
 
       - name: Check names against latest upstream
+        if: ${{ !cancelled() }}
         run: python3 evals/check-upstream.py
