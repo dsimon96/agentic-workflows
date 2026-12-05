@@ -5,16 +5,21 @@ description: Use when the user wants help choosing between two or more viable en
 
 # Compare
 
-Confirm that the user has asked to begin design exploration or comparison. Identify the decision and the observation that could change the recommendation. For a reversible choice, start with one lead comparison or a cheap probe. When runtime evidence matters, use Matt Pocock’s `tdd` to exercise one thin path through the normal entry point.
+Confirm the user asked to explore or compare designs. Name the decision and the observation that could change the recommendation. For a reversible choice, start with one lead comparison or a cheap probe. When runtime evidence matters, use Matt Pocock's `tdd` on one thin path through the normal entry point.
 
-When a material fork survives the cheap checks and independent attempts could change the choice, or when the user requests an arena, use pstack’s installed `arena` with the same brief, baseline and acceptance example for each candidate. Before dispatch, check the runner count from the installed provider's settings or defaults. Prefer two isolated candidates using supported per-run controls where available. Account for the judge and any reruns separately against user limits. If the provider cannot honor a required limit, use an allowed fallback or surface the conflict before dispatch. Set the judging criteria before seeing responses and follow the installed skill for judgment and synthesis. For executable comparisons, give each candidate its own scratch area and the same public-boundary tracer bullet. Add a candidate for a distinct mechanism. Repeat only if a missing observation or a defect in the brief could reverse the recommendation.
+## Run an arena
 
-On Cursor, use the [arena model settings](references/cursor-arena.md) when the user requests specific models or has configured an arena panel. This route uses pstack's Cursor settings and the host's native model selection.
+Use pstack's `arena` when a **[material](../engineering-workflow/references/terms.md)** fork survives cheap checks and independent attempts could change the choice, or when the user asks. Every candidate gets the same brief, baseline and acceptance example.
 
-Ask each candidate for its load-bearing assumption and the cheapest observation that could disprove it. Collect initial results before sharing peer conclusions or the lead's preference. If a follow-up would decide the comparison, share the same new observations with each candidate.
+1. Check the runner count from the provider's settings. Prefer two isolated candidates. Count the judge and reruns against user limits. If a required limit can't be honored, use an allowed fallback or raise it before dispatch. If the user wants both solo and an independent arena, ask which wins.
+2. Set judging criteria before seeing responses.
+3. For executable comparisons, give each candidate its own scratch area and the same public-boundary tracer bullet. Add a candidate for a distinct mechanism.
+4. Ask each for its load-bearing assumption and the cheapest observation that could disprove it. Collect results before sharing peer conclusions or your preference. Share any deciding follow-up observation with all. Rerun only if a gap could reverse the recommendation.
 
-Give the arena an options brief or disposable experiment as its working artifact. Keep probes and grafts isolated. Show the user the viable alternatives, decisive observations, costs and remaining uncertainty. Report the runner count and whether a judge or reruns ran. In interactive mode, wait for the user to choose before developing a selected plan, then record the tradeoff they accepted. In full-auto, return the evidence to design for a choice within delegated scope. A standalone comparison ends with the options and evidence.
+On Cursor, use the [arena model settings](references/cursor-arena.md) when the user names models or has an arena panel configured. Without independent runs, label the comparison same-context and keep required independence **pending**.
 
-Keep the strongest viable alternative, why it lost and what evidence would reopen it when that information could save later work. Put it in chat or the existing decision artifact.
+## Done when
 
-If independent runs cannot be provided, label any direct comparison accordingly. Keep explicitly required independence pending. If the user requests both solo execution and an independent arena, ask which instruction to honor before dispatch.
+- The user sees the viable alternatives, decisive observations, costs, uncertainty, runner count and whether a judge or reruns ran.
+- The strongest loser, why it lost and what would reopen it are kept when that could save later work.
+- In interactive mode the user chose and the accepted tradeoff is recorded. In full-auto the evidence returns to design. A standalone run stops here.

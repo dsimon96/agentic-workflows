@@ -1,11 +1,10 @@
 # Resume engineering work
 
-Read the design doc, ticket or provider report identified by the resume request. When the existing artifacts carry enough context, link to them and summarize the next action in chat. If a durable handoff is needed and a material fact would be lost, add just that fact to a suitable existing artifact when the edit is authorized. Use a short standalone note if no suitable artifact can carry it. Let upstream skills manage their own records.
+Read the design doc, ticket or provider report the request names.
 
-Check for gaps in the endpoint and scope, acceptance evidence, material user decisions, required reviews, explicit coordination limits, and the next action. A missing detail needs recording only if it affects what the next session can do.
+1. Recover the endpoint, mode and scope from chat or a user decision in the record.
+2. Match the plan **[revision](terms.md)** to the review outcome. Review stays **pending** until it covers that revision and material findings have dispositions.
+3. Check for gaps in acceptance evidence, user decisions, required reviews, coordination limits and the next action that would change what the next session can do.
+4. Summarize the next action in chat with links. If a material fact would be lost, add only that fact to an existing artifact when the edit is authorized, or write a short note. Upstream skills keep their own records.
 
-Recover the requested endpoint, mode and scope from chat or an explicit user decision preserved in the supplied record. An end-to-end request can already authorize routine progression. If a material user decision or separate go-ahead is still pending, a recommendation or reviewer verdict leaves it pending.
-
-Match the plan or revision identified by the resume request to the review outcome in the existing plan or review report. Identify the snapshot with a commit and path, content digest or retained copy. A required review is **pending** until the expected review covers that revision and material findings are resolved or accepted by the decision owner. Refresh affected review when the substance changes. For editorial edits, use the diff and both snapshot identifiers to establish that the review still applies. Surface missing evidence and continue only work independent of the requirement.
-
-For example, a Linear issue records the chosen import retry design and links to the plan and its EGM report. If the revision matches and the report resolves the required review, summarize that result in chat. Continue to implementation if it is in scope and any material dispositions are settled. If a pending user decision would be lost and the issue is suitable for an authorized update, add just that decision to the issue.
+Example: a Linear issue links the chosen retry plan and its EGM report. The revision matches and the report resolves required review, so summarize that and build if it is in scope.

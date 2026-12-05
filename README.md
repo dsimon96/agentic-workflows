@@ -4,7 +4,7 @@
 
 ## Import the library
 
-Use the repository root or the extracted package directory. The same eight skills ship in all formats. Install Matt Pocock’s skills, pstack, and Google EGM separately in your chosen harness. The library invokes the upstream skills already available there.
+Use the repository root or the extracted package directory. The same seven skills ship in all formats. Install Matt Pocock’s skills, pstack, and Google EGM separately in your chosen harness. The library invokes the upstream skills already available there.
 
 ### Claude Code
 
@@ -28,7 +28,7 @@ Codex plugins can't install agent roles, so the workflow needs no `.codex/agents
 
 ### Cursor
 
-Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing this package. It loads the eight skills and the same `workflow-reviewer` and `workflow-scout` agents from `agents/` that Claude Code uses. Cursor documents only `name`, `description`, `model`, `readonly` and `is_background` for agents, and it loads Claude Code agent files for compatibility. Its docs don't mention the Claude Code fields in these files (`omitClaudeMd`, `disallowedTools`, `maxTurns` and `background`), so don't count on them there. On Cursor, the role prose is what keeps the agents from editing files. To test it locally, copy the package into `~/.cursor/plugins/local/agentic-workflows` and reload the window. For a project-local install without the plugin, copy the eight skill folders into `.cursor/skills/` and the two Markdown files from `agents/` into `.cursor/agents/`. Open a new Agent chat and select `engineering-workflow`. The lead returns worker findings in that chat. [Cursor plugin reference](https://cursor.com/docs/plugins/building) · [Cursor subagents](https://cursor.com/docs/agent/subagents)
+Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing this package. It loads the seven skills and the same `workflow-reviewer` and `workflow-scout` agents from `agents/` that Claude Code uses. Cursor documents only `name`, `description`, `model`, `readonly` and `is_background` for agents, and it loads Claude Code agent files for compatibility. Its docs don't mention the Claude Code fields in these files (`omitClaudeMd`, `disallowedTools`, `maxTurns` and `background`), so don't count on them there. On Cursor, the role prose is what keeps the agents from editing files. To test it locally, copy the package into `~/.cursor/plugins/local/agentic-workflows` and reload the window. For a project-local install without the plugin, copy the seven skill folders into `.cursor/skills/` and the two Markdown files from `agents/` into `.cursor/agents/`. Open a new Agent chat and select `engineering-workflow`. The lead returns worker findings in that chat. [Cursor plugin reference](https://cursor.com/docs/plugins/building) · [Cursor subagents](https://cursor.com/docs/agent/subagents)
 
 The package also has a root `plugin.json` for Codex. Cursor's docs don't say which manifest wins when both are present. If **Customize** shows the skills but not the two agents, Cursor has loaded the root manifest. Use the project-local install for the agents in that case.
 
@@ -36,7 +36,7 @@ For a required independent review, the workflow can run the reviewer on a model 
 
 ### Other Agent Skills harnesses
 
-Import or copy the eight folders in `skills/` into the same skills directory recognized by your harness. Keep their folder names and contents, including `engineering-workflow/references/`, intact so relative links work. Start with `engineering-workflow`. Hosts that support the [Agent Plugins format](https://agent-plugins.org/) can use the root `plugin.json`.
+Import or copy the seven folders in `skills/` into the same skills directory recognized by your harness. Keep their folder names and contents, including `engineering-workflow/references/`, intact so relative links work. Start with `engineering-workflow`. Hosts that support the [Agent Plugins format](https://agent-plugins.org/) can use the root `plugin.json`.
 
 ## Make it the default
 
@@ -53,7 +53,7 @@ pstack's session-start hook routes multi-file and design work to `poteto-mode`, 
 | Stage | Default | When to add depth |
 | --- | --- | --- |
 | [Investigate](skills/investigate/SKILL.md) | Gather facts, requirements and acceptance examples. | Use Matt Pocock's `diagnosing-bugs` for a hard repro or `research` for a bounded primary-source investigation. |
-| [Design](skills/design/SKILL.md) | Scope the design with Matt Pocock's `grilling`. The user chooses material tradeoffs. | Use pstack's `arena` when independent candidates could change the choice. The [clarify](skills/clarify/SKILL.md) and [compare](skills/compare/SKILL.md) helpers also work on their own. |
+| [Design](skills/design/SKILL.md) | Scope the design with Matt Pocock's `grilling`. The user chooses material tradeoffs. | Use pstack's `arena` when independent candidates could change the choice. The [compare](skills/compare/SKILL.md) helper also works on its own. |
 | [Design review and refinement](skills/review-plan/SKILL.md) | Read Google's `egm-review` in place and give it the target, exact mode, and permitted baseline for the smallest fresh review that answers the question. | Use `egm-resolve` where appropriate. Re-review after material refinements when the previous evidence no longer applies. |
 | [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. Run `/to-tickets` or `/implement` yourself when their tracker and commit steps fit the scope. |
 | [Self-review](skills/self-review/SKILL.md) | Inspect the complete task diff and acceptance evidence. | Use EGM Lite's standalone diff review for a fresh pass, Matt Pocock's `code-review` for spec and standards, or pstack's `thermos` for a deeper audit. |
@@ -71,7 +71,7 @@ Optional · diagnosing-bugs
 or research`"]
     Investigate --> Design["`**Design**
 design · grilling if interactive
-Optional · clarify, compare, arena`"]
+Optional · compare, arena`"]
     Design --> Review["`**Plan review if needed**
 review-plan · egm-review
 Optional · egm-resolve`"]
