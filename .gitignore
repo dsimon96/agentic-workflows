@@ -1,2 +1,3 @@
 evals/claude/results/
 evals/claude/*/.deps/
+__pycache__/
