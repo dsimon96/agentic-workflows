@@ -1,0 +1,70 @@
+{
+  "upstreams": [
+    {
+      "repo": "mattpocock/skills",
+      "plugin": "mattpocock-skills",
+      "tested": "v1.2.3",
+      "skills": {
+        "grilling": "model",
+        "domain-modeling": "model",
+        "diagnosing-bugs": "model",
+        "research": "model",
+        "tdd": "model",
+        "code-review": "model",
+        "grill-me": "user",
+        "grill-with-docs": "user",
+        "to-spec": "user",
+        "to-tickets": "user",
+        "implement": "user"
+      }
+    },
+    {
+      "repo": "google/elephant-goldfish-model",
+      "plugin": "egm",
+      "tested": "v0.2.0",
+      "skills": {
+        "egm-review": "user",
+        "egm-resolve": "user",
+        "egm-lite": "user",
+        "egm-drift-report": "user"
+      },
+      "agents": ["egm-comprehension", "egm-design", "egm-implementation-readiness"],
+      "paths": ["agents/design_critic.md"]
+    },
+    {
+      "repo": "michael-denyer/pstack-claude",
+      "dir": "plugins/pstack",
+      "plugin": "pstack",
+      "tested": "v0.9.177",
+      "skills": {
+        "arena": "model",
+        "blast-radius": "model",
+        "tdd": "model",
+        "technical-writing": "model",
+        "unslop": "model",
+        "thermos": "model",
+        "create-verification-skill": "model",
+        "setup-pstack": "model",
+        "poteto-mode": "model"
+      },
+      "paths": ["skills/poteto-mode/references/codex-tools.md"]
+    },
+    {
+      "repo": "cursor/plugins",
+      "dir": "pstack",
+      "plugin": "pstack",
+      "tested": null,
+      "skills": {
+        "arena": "either",
+        "blast-radius": "either",
+        "tdd": "either",
+        "technical-writing": "either",
+        "unslop": "either",
+        "create-verification-skill": "either",
+        "setup-pstack": "either",
+        "poteto-mode": "either"
+      },
+      "paths": ["skills/arena/SKILL.md", "skills/setup-pstack/SKILL.md"]
+    }
+  ]
+}

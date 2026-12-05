@@ -52,6 +52,14 @@ Inside a run, `claude plugin list` can't see a plugin loaded this way, so the eg
 
 Cases that grant Bash need Claude Code's sandbox. On Linux that means `bubblewrap` and `socat`.
 
+## Upstream versions
+
+[`upstream.json`](upstream.json) lists each upstream the library names: its repository, the tag the evals last passed on (`tested`), and the skills, agents and paths the library depends on. A skill marked `user` must stay user-invoked (`disable-model-invocation: true`), one marked `model` must stay model-invoked, and `either` checks only that it exists. Cursor's pstack has no tags and no eval cases, so it has no `tested` tag.
+
+`check-upstream.py` clones each upstream and reports anything missing or invoked differently. It needs only git and Python and uses no model tokens. The **Upstream** workflow runs it weekly against each default branch and on pull requests that change the list. Run it locally with `python3 evals/check-upstream.py`, or add `--tested` to check the tested tags. It also notes when an upstream has a newer tag than `tested`. `setup-deps.sh` warns when an installed plugin differs from its tested tag.
+
+When the library starts naming another upstream skill, agent or path, add it to `upstream.json`. After the evals pass on a newer upstream release, update its `tested` tag.
+
 ## Initial Codex baseline
 
 Two fresh, read-only Codex sessions traced the first six scenarios, one using the published `v0.1.0` skill text at `6bf9528` and one using the candidate skill text. These were tabletop runs. No provider was invoked during the traces.

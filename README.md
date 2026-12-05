@@ -4,7 +4,7 @@
 
 ## Import the library
 
-Use the repository root or the extracted package directory. The same seven skills ship in all formats. Install Matt Pocock’s skills, pstack, and Google EGM separately in your chosen harness. The library invokes the upstream skills already available there.
+Use the repository root or the extracted package directory. The same seven skills ship in all formats. Install Matt Pocock’s skills, pstack, and Google EGM separately in your chosen harness. The library invokes the upstream skills already available there. Hosts can't pin a plugin's dependencies, so [`evals/upstream.json`](evals/upstream.json) records the upstream tags the evals last passed on, under `tested`. A weekly GitHub Actions job fails when a skill, agent or path the library names disappears or is renamed upstream. [Upstream check](evals/README.md#upstream-versions)
 
 ### Claude Code
 

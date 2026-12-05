@@ -3,8 +3,10 @@
 # eval cases that load them next to this plugin. `claude plugin eval` loads a
 # case's extra plugins only from a subdirectory of that case, so each case points
 # at its own .deps/<name>, which git ignores. Rerun after updating any of them.
+# Warns when an installed version differs from the tag in evals/upstream.json.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
+checked=""
 list="$(claude plugin list --json)"
 for pair in plan-review-reads-egm-in-place:egm self-review-reads-egm-drift-in-place:egm \
     interactive-design-uses-grilling:mattpocock-skills \
@@ -24,4 +26,15 @@ print(roots[0])
   mkdir -p "$deps"
   cp -R "$root" "$deps/$name"
   echo "$name: $root -> $deps/$name"
+  case " $checked " in *" $name "*) continue ;; esac
+  checked+=" $name"
+  python3 - "$here/../upstream.json" "$root" "$name" <<'PY'
+import json, pathlib, sys
+manifest, root, name = sys.argv[1:]
+installed = "v" + json.loads(pathlib.Path(root, ".claude-plugin/plugin.json").read_text())["version"]
+tested = [u["tested"] for u in json.loads(pathlib.Path(manifest).read_text())["upstreams"]
+          if u.get("plugin") == name and u.get("tested")]
+if installed not in tested:
+    print(f"warning: {name} {installed} is installed; evals last passed on {', '.join(tested)}")
+PY
 done

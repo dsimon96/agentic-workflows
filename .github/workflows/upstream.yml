@@ -1,0 +1,31 @@
+# Weekly check that the upstream skills, agents and paths the library names
+# (listed in evals/upstream.json) still exist on each upstream's default branch.
+# Uses no model tokens. A failure means an upstream removed or renamed something.
+name: Upstream
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - evals/upstream.json
+      - evals/check-upstream.py
+      - .github/workflows/upstream.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check names against the tested tags
+        if: github.event_name == 'pull_request'
+        run: python3 evals/check-upstream.py --tested
+
+      - name: Check names against latest upstream
+        run: python3 evals/check-upstream.py
