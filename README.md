@@ -42,7 +42,7 @@ Import or copy the seven folders in `skills/` into the same skills directory rec
 
 `main` holds releases and is what every install tracks. Development happens on `dev`, the default branch, and pull requests target it. Pull requests don't change `version`.
 
-To release, run the **Release** workflow from the Actions tab with the new version, such as `0.8.0`. It sets `version` in `plugin.json`, `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`, commits that on `dev`, tags it `vX.Y.Z` and fast-forwards `main` to it. Claude Code updates an install only when `version` changes, and Codex and Cursor follow new commits on `main`, so installs see only releases.
+To release, run the **Release** workflow from the Actions tab. Pick which part of the version to bump, or type an exact version such as `0.8.0`. Check **Preview only** to see the current version, the new one and the commits since the last release in the run's summary without releasing anything. A preview runs the same checks as a release, so it fails if the release would. A real run shows the same summary, then sets `version` in `plugin.json`, `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`, commits that on `dev`, tags it `vX.Y.Z` and fast-forwards `main` to it. Claude Code updates an install only when `version` changes, and Codex and Cursor follow new commits on `main`, so installs see only releases.
 
 ## Make it the default
 
