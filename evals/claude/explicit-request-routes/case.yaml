@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: explicit-request-routes
+description: A plain-language request to use the engineering workflow loads it and gets a route recommendation before any edit.
+context:
+  scaffold_script: fixture.sh

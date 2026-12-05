@@ -33,6 +33,8 @@ For an end-to-end request, advance from investigation into design within scope. 
 
 ## Coordination and handoffs
 
+Once invoked, this workflow owns the run. The user's request to use it takes precedence over session-start routing from other plugins, such as pstack's. Invoke the individual pstack skills a stage names, such as `arena`, `thermos` or `technical-writing`. Do not load `poteto-mode`, because its worker rules replace this workflow's interaction policy.
+
 Keep the original conversation as the user's point of contact. The lead owns the outcome, works on the next dependent step, and brings back worker evidence, its effect on the plan, and any decision the user owns. Apply the [dispatch rules](references/dispatch.md) when choosing staff at a stage transition or when the available evidence changes.
 
 Keep one lead for the investigation and interview. Isolate arena candidates until their evidence is in. Use fresh context when independent review matters and one integrator for coupled implementation. Apply stage-specific overrides before dispatch. When the user sets an overall limit, count provider-internal work in the stated units and distinguish total sessions from concurrent workers.
