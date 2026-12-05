@@ -11,7 +11,7 @@ Start from the investigation brief or supplied requirements. Answer factual ques
 
 In interactive mode, call the Skill tool with "grilling" (Matt Pocock's), passing the brief and settled decisions. When the user wants decisions recorded in project docs, also call it with "domain-modeling". The user-invoked `grill-with-docs` runs the same pair. One interviewer asks, so each answer shapes the next question. Put each material choice to the user with options, a recommendation and consequences.
 
-In **full-auto**, scope from the ticket, repository and acceptance evidence, state assumptions, and choose within established constraints. Ask about an open consequential product or architecture preference.
+In **full-auto**, state assumptions and choose within established constraints. Ask about an open material product or architecture preference.
 
 ## Compare alternatives
 
@@ -27,4 +27,4 @@ State the chosen behavior, tradeoff, implementation outline and verification sea
 - The user chose each material tradeoff, or full-auto assumptions are stated.
 - Any remaining choice names its owner.
 - A local plan headed to EGM has one `## Implementation Plan` section.
-- An end-to-end run moves to plan review. A standalone run stops here.
+- A standalone run stops here.

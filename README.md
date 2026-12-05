@@ -86,7 +86,7 @@ egm-drift-report when a design doc was used`"]
     Start -->|Bounded patch| Build
 ```
 
-Take the bounded-patch route when behavior is settled, an existing public check reproduces the failure, and no plan review is required. Return to design if new evidence overturns a premise or reveals a behavior choice. When self-review leads to agreed fixes, return to build and rerun the affected checks. The agent explains material route changes in chat. [Routing guidance](skills/engineering-workflow/references/routing.md)
+Take the bounded-patch route when behavior is settled, an existing public check reproduces the failure, and no plan review is required. Return to design if new evidence overturns a premise or reveals a behavior choice. When self-review leads to agreed fixes, return to build and rerun the affected checks. The agent explains material route changes in chat. [Routing guidance](skills/engineering-workflow/SKILL.md#recommend-a-route)
 
 When producing or refining a design document, the workflow uses pstack's `technical-writing` and `unslop`. It keeps the agreed requirements and evidence intact. [Design writing guidance](skills/design/references/writing.md)
 
@@ -109,7 +109,7 @@ Use **full-auto** explicitly for bounded work. The agent scopes from the existin
 
 ## Resume a workflow
 
-Carry working context in chat. For a new session, point to the existing design doc, Linear ticket or upstream report. Record only missing facts that affect what the next session can do. Verify review evidence against the current revision and ask when a material decision is still pending. [Resume guidance](skills/engineering-workflow/references/handoff.md)
+Carry working context in chat. For a new session, point to the existing design doc, Linear ticket or upstream report. Record only missing facts that affect what the next session can do. Verify review evidence against the current revision and ask when a material decision is still pending. [Resume guidance](skills/engineering-workflow/references/coordination.md#resume-in-a-fresh-session)
 
 ## Why the stages use different coordination
 
