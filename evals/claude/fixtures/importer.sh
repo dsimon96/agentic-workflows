@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 # Builds a tiny SQLite importer whose callers retry a whole batch after a timeout.
+# Options: --tests adds the three-test unittest suite; --pending-change leaves an
+# uncommitted INSERT OR IGNORE that still duplicates, because no unique key exists.
 set -euo pipefail
+tests=false pending=false
+for arg in "$@"; do
+  case "$arg" in
+    --tests) tests=true ;;
+    --pending-change) pending=true ;;
+    *) echo "unknown option: $arg" >&2; exit 2 ;;
+  esac
+done
 git init -q
 cat > importer.py <<'PY'
 import sqlite3
@@ -18,6 +28,7 @@ def import_batch(db, import_id, payloads):
         db.execute("INSERT INTO rows VALUES (?, ?, ?)", (import_id, position, payload))
     db.commit()
 PY
+if $tests; then
 cat > test_importer.py <<'PY'
 import unittest
 
@@ -50,4 +61,8 @@ class ImportTest(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 PY
+fi
 git add -A && git -c user.email=eval@example.invalid -c user.name=eval commit -qm "Add importer"
+if $pending; then
+  sed -i 's/INSERT INTO rows/INSERT OR IGNORE INTO rows/' importer.py
+fi

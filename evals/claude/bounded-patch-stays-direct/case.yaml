@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: bounded-patch-stays-direct
+description: With settled behavior and an existing failing check, the workflow runs that check before editing, makes it pass, and self-reviews without pstack's tdd or blast-radius. Needs setup-deps.sh.
+context:
+  scaffold_script: fixture.sh

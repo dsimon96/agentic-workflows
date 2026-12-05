@@ -1,5 +1,5 @@
 ---
-runs: 3
+runs: 1
 max_turns: 30
 plugins: ["../../..", ".deps/pstack"]
 allowed_tools: [Read, Glob, Grep, Skill, Edit, Write, Bash]

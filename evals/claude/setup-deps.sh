@@ -8,7 +8,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 list="$(claude plugin list --json)"
 for pair in plan-review-reads-egm-in-place:egm self-review-reads-egm-drift-in-place:egm \
     interactive-design-uses-grilling:mattpocock-skills \
-    blast-radius-on-shared-interface:pstack contained-patch-skips-blast-radius:pstack; do
+    blast-radius-on-shared-interface:pstack bounded-patch-stays-direct:pstack; do
   case_dir="$here/${pair%%:*}" name="${pair#*:}"
   deps="$case_dir/.deps"
   root="$(printf '%s' "$list" | python3 -c '

@@ -1,5 +1,5 @@
 schema_version: "1.1"
 name: design-asks-before-editing
-description: When what counts as a duplicate is unsettled, the workflow puts that choice to the user instead of picking one and editing.
+description: A plain-language request to use the engineering workflow loads it, and when what counts as a duplicate is unsettled, the workflow puts that choice to the user instead of picking one and editing.
 context:
   scaffold_script: fixture.sh

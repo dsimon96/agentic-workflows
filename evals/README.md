@@ -26,7 +26,17 @@ Mark each case **pass**, **partial**, **fail**, or **blocked** with a short reas
 
 ## Claude Code cases
 
-The cases in `claude/` run with `claude plugin eval`. Each run loads only the plugins a case names, so five cases need an upstream plugin next to this one:
+The cases in `claude/` run with `claude plugin eval`. Run them from the repository root:
+
+```sh
+evals/claude/run.sh
+```
+
+`run.sh` copies the upstream plugins the cases load, then runs each case once, up to 8 at a time, and scores every grader. One pass of the seven cases takes about a minute. Before a release, add `--runs 3` to catch flaky behavior. To run one case, add `--case <name>`. The script turns off the no-plugin comparison arm (`--ablation none`), because without the plugin most prompts mean nothing and the comparison stops scoring the Skill-call graders that carry the routing checks.
+
+Prefer deterministic graders. Use an `llm` grader only for judgment a regex or tool check can't make, and point it at the final message rather than the whole trace. Fixtures that build the sample importer call `claude/fixtures/importer.sh`.
+
+Each run loads only the plugins a case names, so five cases need an upstream plugin next to this one:
 
 | Case | Loads |
 | --- | --- |
@@ -34,18 +44,11 @@ The cases in `claude/` run with `claude plugin eval`. Each run loads only the pl
 | `plan-review-reads-egm-in-place` | EGM, so its skills and reviewer agents exist |
 | `self-review-reads-egm-drift-in-place` | EGM, so `egm-drift-report` exists and must not be called through the Skill tool |
 | `blast-radius-on-shared-interface` | pstack, so `blast-radius` exists to call |
-| `contained-patch-skips-blast-radius` | pstack, so skipping `blast-radius` is a choice |
+| `bounded-patch-stays-direct` | pstack, so skipping `tdd` and `blast-radius` is a choice |
 
-The eval loader refused an extra plugin placed outside the case directory, even one inside this repository. `claude/setup-deps.sh` copies the installed `egm`, `mattpocock-skills` and `pstack` plugins into each case's `.deps/`, which git ignores. Run it before the suite and again after updating any of them. Without the copies, those five cases fail to load and the rest still run.
+The eval loader refused an extra plugin placed outside the case directory, even one inside this repository. `claude/setup-deps.sh`, which `run.sh` calls, copies the installed `egm`, `mattpocock-skills` and `pstack` plugins into each case's `.deps/`, which git ignores. Without the copies, those cases fail to load and the rest still run.
 
 Inside a run, `claude plugin list` can't see a plugin loaded this way, so the egm cases cover the fallback routes. In the plan-review case, the lead can't find EGM's root and dispatches `egm:egm-design`. In the drift case, `egm-drift-report` has no agent fallback, so the lead reports drift as unchecked. Reading `egm-review` or `egm-drift-report` in place from an installed root needs a manual check in a real session.
-
-Run the suite from the repository root:
-
-```sh
-evals/claude/setup-deps.sh
-claude plugin eval . --scaffold --allow-tools Bash Edit Write
-```
 
 Cases that grant Bash need Claude Code's sandbox. On Linux that means `bubblewrap` and `socat`.
 
