@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: contained-patch-skips-blast-radius
+description: A bounded patch with a direct public check runs through build and self-review without pstack's blast-radius. Reuses the bounded-patch-skips-tdd fixture. Needs setup-deps.sh.
+context:
+  scaffold_script: fixture.sh

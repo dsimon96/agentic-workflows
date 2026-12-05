@@ -14,6 +14,8 @@ Start from agreed behavior, **[delivery scope](../engineering-workflow/reference
 3. If it fails for another reason, investigate that first.
 4. When a check needs designing or the user requests TDD, use Matt Pocock's `tdd` at the agreed public seam.
 
+When the agreed behavior can only be checked through a UI, CLI or service and the repository has no scripted way to drive it, recommend pstack's `create-verification-skill`. It writes files into the project, so ask the user before running it, in full-auto too. A patch that already has a public check goes without it.
+
 Take one vertical slice from a failing example through the smallest implementation. Rerun the acceptance check and verify the result through its normal entry point.
 
 ## Keep one integration owner

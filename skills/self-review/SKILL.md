@@ -7,6 +7,10 @@ description: Inspect the completed change against its design and acceptance evid
 
 Review the task's complete diff from the implementation baseline: staged, unstaged, committed and new files. Judge it against the originating scope and acceptance examples, so follow-up ideas stay separate from defects. Check the normal entry point, regression evidence and existing behavior.
 
+## Check the blast radius
+
+Before reviewing the diff, call the Skill tool with "blast-radius" (pstack's) when the change touches a shared interface, a public API or code with callers outside the diff. A contained patch with a direct public check goes straight to the diff review. Blast-radius findings go through the same finding handling as the diff review.
+
 ## Choose the reviewer
 
 The implementation owner leads, in the lead's context for **[solo](../engineering-workflow/references/terms.md)** work. Add a provider that answers the review question:
@@ -23,9 +27,14 @@ When implementation and tests could share an assumption on a correctness-sensiti
 
 Validate each finding against the diff or a reproducible check, and keep disagreements visible. In interactive mode, show **material** findings in one batch with evidence and a recommended fix, deferral or acceptance, then wait for decisions. In full-auto, apply evidence-backed fixes within scope. A finding that changes accepted behavior or disproves a premise returns to design with the failure and any viable earlier alternative. After fixes, rerun affected checks and follow [review rounds](../engineering-workflow/references/coordination.md#review-rounds).
 
+## Check the design doc for drift
+
+When this run produced or followed a design doc, check that the doc still matches the code once findings are settled. Run Google's `egm-drift-report` as the [EGM rule](../engineering-workflow/references/dispatch.md#run-egm-skills) describes, with that one doc as its target, not the doc's whole directory. Mismatches are findings. If EGM's root can't be found, list "drift unchecked" as a remaining gap.
+
 ## Done when
 
 - Checks cover the delivered changes and pass after the last fix.
 - Each material finding is fixed, deferred or accepted by its owner.
+- A design doc used in this run matches the code, or "drift unchecked" is listed as a gap.
 - **Required review** covers the final diff or is reported **pending**. Same-context checks are labeled.
 - The report gives diff scope, check results, dispositions and remaining gaps. Commits and publication follow the **delivery scope**.
