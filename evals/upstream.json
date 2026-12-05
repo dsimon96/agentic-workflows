@@ -28,8 +28,18 @@
         "egm-lite": "user",
         "egm-drift-report": "user"
       },
-      "agents": ["egm-comprehension", "egm-design", "egm-implementation-readiness"],
-      "paths": ["agents/design_critic.md"]
+      "agents": [
+        "egm-comprehension",
+        "egm-design",
+        "egm-implementation-readiness"
+      ],
+      "paths": [
+        "agents/design_critic.md",
+        "skills/egm-review/SKILL.md",
+        "skills/egm-resolve/SKILL.md",
+        "skills/egm-lite/SKILL.md",
+        "skills/egm-drift-report/SKILL.md"
+      ]
     },
     {
       "repo": "michael-denyer/pstack-claude",
@@ -47,11 +57,14 @@
         "setup-pstack": "model",
         "poteto-mode": "model"
       },
-      "paths": ["skills/poteto-mode/references/codex-tools.md"]
+      "paths": [
+        "skills/poteto-mode/references/codex-tools.md"
+      ]
     },
     {
       "repo": "cursor/plugins",
       "dir": "pstack",
+      "manifest": ".cursor-plugin/plugin.json",
       "plugin": "pstack",
       "tested": null,
       "skills": {
@@ -64,7 +77,16 @@
         "setup-pstack": "either",
         "poteto-mode": "either"
       },
-      "paths": ["skills/arena/SKILL.md", "skills/setup-pstack/SKILL.md"]
+      "paths": [
+        "skills/arena/SKILL.md"
+      ],
+      "contains": {
+        "skills/setup-pstack/SKILL.md": [
+          "pstack-models.mdc",
+          "arena runners",
+          "arena cross-judge pool"
+        ]
+      }
     }
   ]
 }

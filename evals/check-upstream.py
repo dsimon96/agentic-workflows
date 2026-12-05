@@ -4,7 +4,8 @@
 Reads evals/upstream.json, clones each upstream repository at its default
 branch (or, with --tested, at the tag the evals last passed on), and reports
 every name or path that is missing, renamed or no longer invoked the way the
-library expects. Exits 1 when anything is missing. Needs only git and Python.
+library expects. Skills and agents count only when the plugin's manifest makes
+the host load them. Exits 1 when anything is missing. Needs only git and Python.
 """
 import argparse
 import json
@@ -42,7 +43,7 @@ def latest_tag(repo):
 
 
 def frontmatter(path):
-    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
     if not lines or lines[0].strip() != "---":
         return {}
     fields = {}
@@ -51,32 +52,49 @@ def frontmatter(path):
             break
         key, sep, value = line.partition(":")
         if sep and not line.startswith((" ", "\t")):
-            fields[key.strip()] = value.strip().strip("'\"")
+            fields[key.strip()] = value.split(" #", 1)[0].strip().strip("'\"")
     return fields
+
+
+def as_list(value):
+    return [] if value is None else [value] if isinstance(value, str) else value
+
+
+def shipped(root, manifest):
+    """Skill and agent files the host loads, following its manifest's path rules."""
+    skills = []
+    for d in ["skills", *as_list(manifest.get("skills"))]:
+        d = root / d
+        skills += [d / "SKILL.md"] if (d / "SKILL.md").is_file() else sorted(d.glob("*/SKILL.md"))
+    agents = []
+    for a in as_list(manifest.get("agents")) or ["agents"]:
+        a = root / a
+        agents += [a] if a.is_file() else sorted(a.glob("*.md"))
+    return skills, agents
 
 
 def check(entry, root):
     problems = []
-    plugin = entry.get("plugin")
-    if plugin:
-        names = {json.loads(m.read_text()).get("name")
-                 for m in (root / ".claude-plugin/plugin.json", root / ".cursor-plugin/plugin.json",
-                           root / "plugin.json") if m.is_file()}
-        if plugin not in names:
-            problems.append(f"plugin name {plugin!r} not found (manifests name {sorted(n for n in names if n)})")
+    manifest_path = root / entry.get("manifest", ".claude-plugin/plugin.json")
+    if not manifest_path.is_file():
+        return [f"plugin manifest {manifest_path.relative_to(root)} is gone"]
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("name") != entry["plugin"]:
+        problems.append(f"plugin is now named {manifest.get('name')!r}, not {entry['plugin']!r}")
 
+    skill_files, agent_files = shipped(root, manifest)
     skills = {}
-    for path in root.rglob("SKILL.md"):
+    for path in skill_files:
         fm = frontmatter(path)
-        mode = "user" if fm.get("disable-model-invocation") == "true" else "model"
-        skills[fm.get("name") or path.parent.name] = mode
+        user = fm.get("disable-model-invocation", "").lower() in ("true", "yes")
+        skills[fm.get("name") or path.parent.name] = "user" if user else "model"
     for name, want in entry.get("skills", {}).items():
         if name not in skills:
             problems.append(f"skill {name!r} is gone or renamed")
         elif want != "either" and skills[name] != want:
             problems.append(f"skill {name!r} is now {skills[name]}-invoked; the library expects {want}-invoked")
 
-    agents = {frontmatter(p).get("name") for p in root.rglob("*.md") if p.parent.name == "agents"}
+    agents = {frontmatter(p).get("name") for p in agent_files}
     for name in entry.get("agents", []):
         if name not in agents:
             problems.append(f"agent {name!r} is gone or renamed")
@@ -84,6 +102,9 @@ def check(entry, root):
     for rel in entry.get("paths", []):
         if not (root / rel).exists():
             problems.append(f"path {rel!r} is gone")
+    for rel, needles in entry.get("contains", {}).items():
+        text = (root / rel).read_text(errors="replace") if (root / rel).is_file() else ""
+        problems += [f"{rel!r} no longer mentions {n!r}" for n in needles if n not in text]
     return problems
 
 
