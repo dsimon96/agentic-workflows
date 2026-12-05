@@ -11,7 +11,7 @@ This workflow owns the run and takes precedence over session-start routing from 
 
 ## Recommend a route
 
-Before acting, recommend the smallest route to the endpoint. Name the task signal, the stages or skills to use, and the observation that would change the route. One sentence suffices for a routine patch. Weigh scope clarity, available verification, the cost of a wrong decision and dependencies, and route the work you can see now.
+Before acting, recommend the smallest route to the endpoint. Name the task signal, the stages or skills to use, and the observation that would change the route. One sentence suffices for a routine patch. List the user's explicit constraints with it, such as files not to touch, commands not to run and scope limits. Weigh scope clarity, available verification, the cost of a wrong decision and dependencies, and route the work you can see now.
 
 Behavior is settled only when the request, a record or an existing check states it. A fix that needs a rule the request leaves open, such as what counts as a duplicate, is a design choice. Put the options to the user before editing. A bounded patch with settled behavior and an existing public check enters at build. Skip optional plan review when direct verification covers the risk. **Required review** stays a prerequisite. A whole-workflow run on a working-tree patch ends with self-review.
 
@@ -31,7 +31,7 @@ Interactive is the default. The user decides material design tradeoffs and mater
 
 ## Staff
 
-The original conversation stays the user's point of contact. The lead owns the outcome, keeps working on the next dependent step, and reports worker evidence and any decision the user owns. Defaults: one lead for investigation and the interview, isolated arena candidates, **fresh context** for independent review, one integrator for coupled implementation. Apply the [dispatch rules](references/dispatch.md) at each stage transition. Before adding a worker or review round, name the question it answers.
+The original conversation stays the user's point of contact. The lead owns the outcome, keeps working on the next dependent step, and reports worker evidence and any decision the user owns. Defaults: one lead for investigation and the interview, isolated arena candidates, **fresh context** for independent review, one integrator for coupled implementation. Apply the [dispatch rules](references/dispatch.md) at each stage transition. Before adding a worker or review round, name the question it answers. If the lead can answer it by running the existing check or comparing the work against its reference, do that first, and add the worker only if the question stays open. This never replaces the defaults above, required review or holdout scenarios.
 
 Use the [coordination guidance](references/coordination.md) for split work, review findings and rounds, a failed premise, a stopped provider or resuming in a fresh session.
 
@@ -39,4 +39,4 @@ Use the [coordination guidance](references/coordination.md) for split work, revi
 
 - The run reached the endpoint, or stopped at a named checkpoint with the open decision and its owner.
 - Each required review covers the current **revision** or is reported **pending**.
-- The final message gives the route taken, verification results and remaining gaps.
+- The final message gives the route taken, verification results and remaining gaps, and ties each claim that something is done or passes to the command output or file that shows it.
