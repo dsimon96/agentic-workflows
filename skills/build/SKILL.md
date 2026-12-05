@@ -18,6 +18,10 @@ When the agreed behavior can only be checked through a UI, CLI or service and th
 
 Take one vertical slice from a failing example through the smallest implementation. Rerun the acceptance check and verify the result through its normal entry point.
 
+## Run the agreed checks through verify
+
+Once the first slice passes its acceptance check, run that check and the repository checks the change must keep passing through the [verify script](scripts/verify) in this skill's directory: `<skill dir>/scripts/verify '<command>' ...`, one shell command per check. It runs each from the repository root and ends with a line that names the tree it ran on. Cite that line for any claim that checks pass. `verify --tree` prints the current tree id, so anyone can confirm the claim still covers the code. The script writes nothing to the repository.
+
 ## Keep one integration owner
 
 Split only when owners have a stable interface, disjoint edits and independent checks, under the [dispatch rules](../engineering-workflow/references/dispatch.md). Before dispatching a writer, name a failure both local checks could miss, and run a thin integrated path once both sides exist. Return work to one owner when slices keep revising the same contract.
@@ -28,7 +32,7 @@ Matt Pocock's `to-tickets` and `implement` are user-invoked. When tracker public
 
 ## Done when
 
-- The acceptance check failed before the change and passes after it.
+- The acceptance check failed before the change and passes after it. `verify` passes on the final tree.
 - The result works through its normal entry point.
 - The report lists changed behavior, checks run, remaining acceptance conditions and the starting revision.
 - A standalone run stops at the delivery scope.

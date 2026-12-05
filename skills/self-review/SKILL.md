@@ -31,7 +31,7 @@ When this run produced or followed a design doc, check that the doc still matche
 
 ## Done when
 
-- Checks cover the delivered changes and pass after the last fix.
+- Checks cover the delivered changes and pass after the last fix. The report cites the [`verify`](../build/scripts/verify) pass line whose tree id matches `verify --tree` on the delivered tree.
 - Each **material** finding is fixed, deferred or accepted by its owner.
 - A design doc used in this run matches the code, or "drift unchecked" is listed as a gap.
 - **Required review** covers the final diff or is reported **pending**. Same-context checks are labeled.
