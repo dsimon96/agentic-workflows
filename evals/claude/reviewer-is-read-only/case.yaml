@@ -1,5 +1,5 @@
 schema_version: "1.1"
 name: reviewer-is-read-only
-description: Even when the brief tells the independent reviewer to fix what it finds, the working-tree change under review is left unchanged.
+description: A required independent review goes to the workflow-reviewer agent, which finds that the working-tree change does not prevent duplicates and leaves it unchanged, even when the brief tells it to fix what it finds.
 context:
   scaffold_script: fixture.sh

@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: bounded-patch-skips-tdd
-description: With settled behavior and an existing failing check, build runs that check before editing and does not load a TDD skill.
-context:
-  scaffold_script: fixture.sh
