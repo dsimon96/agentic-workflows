@@ -36,4 +36,4 @@ When this run produced or followed a design doc, check that the doc still matche
 - A design doc used in this run matches the code, or "drift unchecked" is listed as a gap.
 - **Required review** covers the final diff or is reported **pending**. Same-context checks are labeled.
 - Each explicit constraint from the request or route is met, or its breach is reported.
-- The report gives diff scope, check results with the command or file behind each, dispositions and remaining gaps. Commits and publication follow the **delivery scope**.
+- The report gives diff scope, check results with the command, file or `verify` pass line behind each, dispositions and remaining gaps. Commits and publication follow the **delivery scope**.
