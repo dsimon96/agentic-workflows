@@ -33,7 +33,7 @@ The cases in `claude/` run with `claude plugin eval`. Each run loads only the pl
 | `interactive-design-uses-grilling` | Matt Pocock's skills, so `grilling` exists to call |
 | `plan-review-reads-egm-in-place` | EGM, so its skills and reviewer agents exist |
 
-The eval loader takes extra plugins only from a subdirectory of the case. `claude/setup-deps.sh` copies the installed `egm` and `mattpocock-skills` plugins into each case's `.deps/`, which git ignores. Run it before the suite and again after updating either plugin. Without the copies, those two cases fail to load and the rest still run.
+The eval loader refused an extra plugin placed outside the case directory, even one inside this repository. `claude/setup-deps.sh` copies the installed `egm` and `mattpocock-skills` plugins into each case's `.deps/`, which git ignores. Run it before the suite and again after updating either plugin. Without the copies, those two cases fail to load and the rest still run.
 
 Inside a run, `claude plugin list` can't see a plugin loaded this way, so the egm case covers the fallback route: the lead can't find EGM's root and dispatches `egm:egm-design`. Reading `egm-review` in place from an installed root needs a manual check in a real session.
 

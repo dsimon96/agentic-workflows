@@ -8,7 +8,7 @@ Use the repository root or the extracted package directory. The same eight skill
 
 ### Claude Code
 
-Load the package for one session with `claude --plugin-dir /path/to/agentic-workflows`. For a persistent install, register the local marketplace and install the plugin. Start with `/agentic-workflows:engineering-workflow`. The plugin also installs two subagents, `workflow-reviewer` and `workflow-scout`, which the workflow dispatches by name so that review and fact-finding start without the lead's conversation. Both agents also start without your `CLAUDE.md` files, and neither can edit files. The reviewer keeps Bash so it can run tests and reproductions. [Claude Code marketplace docs](https://code.claude.com/docs/en/plugins/create-marketplace)
+Load the package for one session with `claude --plugin-dir /path/to/agentic-workflows`. For a persistent install, register the local marketplace and install the plugin. Start with `/agentic-workflows:engineering-workflow`. The plugin also installs two subagents, `workflow-reviewer` and `workflow-scout`, which the workflow dispatches by name so that review and fact-finding start without the lead's conversation. Both agents also start without your `CLAUDE.md` files, and neither has the Edit or Write tools. The reviewer keeps Bash so it can run tests and reproductions. [Claude Code marketplace docs](https://code.claude.com/docs/en/plugins/create-marketplace)
 
 ```sh
 claude plugin marketplace add /path/to/agentic-workflows
@@ -55,7 +55,7 @@ pstack's session-start hook routes multi-file and design work to `poteto-mode`, 
 | [Investigate](skills/investigate/SKILL.md) | Gather facts, requirements and acceptance examples. | Use Matt Pocock's `diagnosing-bugs` for a hard repro or `research` for a bounded primary-source investigation. |
 | [Design](skills/design/SKILL.md) | Scope the design with Matt Pocock's `grilling`. The user chooses material tradeoffs. | Use pstack's `arena` when independent candidates could change the choice. The [clarify](skills/clarify/SKILL.md) and [compare](skills/compare/SKILL.md) helpers also work on their own. |
 | [Design review and refinement](skills/review-plan/SKILL.md) | Read Google's `egm-review` in place and give it the target, exact mode, and permitted baseline for the smallest fresh review that answers the question. | Use `egm-resolve` where appropriate. Re-review after material refinements when the previous evidence no longer applies. |
-| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. Suggest that you run `/to-tickets` or `/implement` when their tracker and commit steps fit the scope. |
+| [Build](skills/build/SKILL.md) | One owner reuses an existing public check when it reproduces the agreed failure. | Use Matt Pocock's `tdd` to design a check or when requested. Run `/to-tickets` or `/implement` yourself when their tracker and commit steps fit the scope. |
 | [Self-review](skills/self-review/SKILL.md) | Inspect the complete task diff and acceptance evidence. | Use EGM Lite's standalone diff review for a fresh pass, Matt Pocock's `code-review` for spec and standards, or pstack's `thermos` for a deeper audit. |
 
 ## Adapt the route as you learn
