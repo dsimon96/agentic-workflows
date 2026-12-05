@@ -25,7 +25,7 @@ Reassess after a new reproduction, an unsettled design fork, a review finding or
 
 ## User decisions and progression
 
-Interactive is the default. Use Matt Pocock's `grill-me` for interactive design. The user chooses material design tradeoffs and decides how to handle material findings in both review stages. Present review findings together with evidence, a recommendation and the consequences. Carry out approved fixes and use a targeted follow-up round when needed. Reopen design if evidence changes an accepted tradeoff.
+Interactive is the default. For interactive design, call the Skill tool with "grilling" (Matt Pocock's). The user chooses material design tradeoffs and decides how to handle material findings in both review stages. Present review findings together with evidence, a recommendation and the consequences. Carry out approved fixes and use a targeted follow-up round when needed. Reopen design if evidence changes an accepted tradeoff.
 
 For an end-to-end request, advance from investigation into design within scope. Once the user agrees on the design and scope, run the intended design review. Once the user resolves material findings and required review applies to the plan, build if implementation is in scope. Self-review follows implementation in an end-to-end run. Keep explicit user checkpoints and named endpoints. A scoped request for one stage stops at its handoff. Ask when authority or a material user preference remains unclear.
 

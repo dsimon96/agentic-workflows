@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: interactive-design-uses-grilling
+description: Interactive design reaches Matt Pocock's model-invoked grilling skill and never calls the user-invoked grill-me.
+context:
+  scaffold_script: fixture.sh

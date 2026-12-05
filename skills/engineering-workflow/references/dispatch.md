@@ -9,6 +9,20 @@ Apply user staffing overrides, host permissions and remaining session limits fir
 
 Give each worker a question, revision or working-tree scope, permitted actions, evidence to return, budget and reason to return early. A scout returns a source the lead can inspect and an unresolved question. A reviewer returns a counterexample or a record of the checks supporting its verdict. Verify consequential findings and communicate the decision in the lead chat.
 
+## Run EGM skills
+
+EGM skills set `disable-model-invocation: true`, so only the user can start one with its slash command. Never call the Skill tool for `egm-review`, `egm-resolve`, `egm-lite` or any other EGM skill.
+
+1. Find EGM's install root. Read `<root>/skills/<skill>/SKILL.md` and follow it in the lead conversation. Wherever it or a file it references says `${CLAUDE_PLUGIN_ROOT}`, use EGM's root, not this plugin's. Resolve its `references/` against the skill's own directory.
+2. If the root can't be found, a focused plan review can still run. Dispatch EGM's matching reviewer agent by name with the target plan, the permitted baseline and the review question: comprehension to `egm-comprehension`, design critique to `egm-design`, and implementation readiness to `egm-implementation-readiness`.
+3. `egm-lite` has no agent fallback. If neither route works, keep a required review pending.
+
+Locate the root per host. Don't guess a cache path or pick one of several installed copies.
+
+- **Claude Code.** Use the `installPath` of the enabled `egm@…` entry in `claude plugin list --json`. The fallback agents are `egm:egm-comprehension`, `egm:egm-design` and `egm:egm-implementation-readiness`. They resolve their own persona paths.
+- **Codex.** Use the absolute `SKILL.md` path from the installed skill inventory. The root is three directories above it. Codex plugins ship no agents, so the fallback is a fresh `spawn_agent` child, as in the Codex adapter below. Give it the absolute path of the persona file, for example `agents/design_critic.md` for design critique.
+- **Cursor.** Use the installed EGM package root. EGM's Cursor reviewers are named without a prefix (`egm-design`), and each one needs an absolute `EGM_ROOT: <root>` line in its task, so the fallback also needs the root.
+
 ## Host adapters
 
 **Codex.** Codex plugins can't ship agent roles, so dispatch each reviewer or scout as a `spawn_agent` child whose brief first tells it to read this plugin's [workflow-reviewer](../../../agents/workflow-reviewer.md) or [workflow-scout](../../../agents/workflow-scout.md) file in full. Resolve that link to an absolute path for the brief. Start every independent child without the lead's history: pass `fork_turns: "none"` where the spawn schema has it, or `fork_context: false` on the older interface. `fork_turns` defaults to the full history, so leaving it out silently loses independence. If the exposed schema offers neither field, keep a required review pending. For the role field, writer worktrees, waiting and closing, and the model and effort fields, follow the Subagent policy, Agent lifecycle and Model names sections of pstack's Codex mapping, `skills/poteto-mode/references/codex-tools.md` in the installed pstack. Read that file directly and don't load `poteto-mode`. Children inherit the parent's sandbox and approvals, so the reviewer's rule against modifying the revision comes from its role file. A spawned child runs concurrently, so continue on the next dependent step and collect its result. Keep subtask results in the parent chat.

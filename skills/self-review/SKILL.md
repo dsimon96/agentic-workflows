@@ -7,7 +7,7 @@ description: Inspect the completed change against its design and acceptance evid
 
 Inspect the task's complete diff from the implementation baseline, including staged, unstaged, committed and new task files where applicable. Use the originating scope and acceptance examples to distinguish defects from follow-up ideas. Check the normal entry point, regression evidence, and whether the change preserves existing behavior within scope.
 
-The implementation owner leads the default review. For a fresh pass, invoke Google's `egm-lite` standalone diff review with the specific diff and acceptance evidence. Use Matt Pocock's `code-review` when separate standards and spec passes add value, or pstack's `thermos` for a deeper code-quality and bug audit. Choose the provider that addresses the review question. If required independence is unavailable, leave that review pending and label any optional self-check accordingly.
+The implementation owner leads the default review. For a fresh pass, run Google's `egm-lite` standalone diff review with the specific diff and acceptance evidence, as the [EGM rule](../engineering-workflow/references/dispatch.md#run-egm-skills) describes. Use Matt Pocock's `code-review` when separate standards and spec passes add value, or pstack's `thermos` for a deeper code-quality and bug audit. Choose the provider that addresses the review question. If required independence is unavailable, leave that review pending and label any optional self-check accordingly.
 
 In full-auto, choose a review route whose input and decision gates fit the agreed scope. Keep the implementer's self-review in the lead context for solo work. A completed provider report supplies evidence for the workflow's finding decisions.
 
