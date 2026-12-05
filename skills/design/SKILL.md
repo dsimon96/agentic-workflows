@@ -1,6 +1,7 @@
 ---
 name: design
 description: Scope and choose an engineering design. Use when a user choice would change behavior, scope or acceptance. Interviews with Matt Pocock's grilling, and uses pstack's arena when independent alternatives could expose a consequential tradeoff.
+background: false
 ---
 
 # Design

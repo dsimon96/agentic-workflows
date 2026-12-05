@@ -1,6 +1,7 @@
 ---
 name: engineering-workflow
 description: Use when the user asks to carry an engineering change through multiple stages, such as agreeing on a design, implementing it, and reviewing the final diff. Also use when the user asks to start or resume the engineering workflow at a specific stage.
+background: false
 ---
 
 # Engineering workflow
