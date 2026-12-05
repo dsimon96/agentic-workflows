@@ -8,19 +8,19 @@ Use the repository root or the extracted package directory. The same seven skill
 
 ### Claude Code
 
-Load the package for one session with `claude --plugin-dir /path/to/agentic-workflows`. For a persistent install, register the local marketplace and install the plugin. Start with `/agentic-workflows:engineering-workflow`. The plugin also installs two subagents, `workflow-reviewer` and `workflow-scout`, which the workflow dispatches by name so that review and fact-finding start without the lead's conversation. Both agents also start without your `CLAUDE.md` files, and neither has the Edit or Write tools. The reviewer keeps Bash so it can run tests and reproductions. [Claude Code marketplace docs](https://code.claude.com/docs/en/plugins/create-marketplace)
+Load the package for one session with `claude --plugin-dir /path/to/agentic-workflows`. For a persistent install, register the marketplace from GitHub's `main` branch, which holds releases, and install the plugin. To try unreleased work, register a local checkout of `dev` instead. Start with `/agentic-workflows:engineering-workflow`. The plugin also installs two subagents, `workflow-reviewer` and `workflow-scout`, which the workflow dispatches by name so that review and fact-finding start without the lead's conversation. Both agents also start without your `CLAUDE.md` files, and neither has the Edit or Write tools. The reviewer keeps Bash so it can run tests and reproductions. [Claude Code marketplace docs](https://code.claude.com/docs/en/plugins/create-marketplace)
 
 ```sh
-claude plugin marketplace add /path/to/agentic-workflows
+claude plugin marketplace add dsimon96/agentic-workflows#main
 claude plugin install agentic-workflows@agentic-workflows-local
 ```
 
 ### Codex
 
-Register the same local marketplace and install the plugin. Codex reads the root `plugin.json`, an [Agent Plugins](https://agent-plugins.org/) manifest whose `extensions."com.openai"` block holds the Codex display settings. In the ChatGPT desktop app, you can also select **Agentic Workflows** from the registered marketplace in the Plugins Directory. Start a new session and select `engineering-workflow` from the skill picker. [Codex plugin docs](https://developers.openai.com/plugins/build/plugins)
+Register the same marketplace from `main` and install the plugin. Codex reads the root `plugin.json`, an [Agent Plugins](https://agent-plugins.org/) manifest whose `extensions."com.openai"` block holds the Codex display settings. In the ChatGPT desktop app, you can also select **Agentic Workflows** from the registered marketplace in the Plugins Directory. Start a new session and select `engineering-workflow` from the skill picker. [Codex plugin docs](https://developers.openai.com/plugins/build/plugins)
 
 ```sh
-codex plugin marketplace add /path/to/agentic-workflows
+codex plugin marketplace add dsimon96/agentic-workflows --ref main
 codex plugin add agentic-workflows@agentic-workflows-local
 ```
 
@@ -28,7 +28,7 @@ Codex plugins can't install agent roles, so the workflow needs no `.codex/agents
 
 ### Cursor
 
-Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing this package. It loads the seven skills and the same `workflow-reviewer` and `workflow-scout` agents from `agents/` that Claude Code uses. Cursor documents only `name`, `description`, `model`, `readonly` and `is_background` for agents, and it loads Claude Code agent files for compatibility. Its docs don't mention the Claude Code fields in these files (`omitClaudeMd`, `disallowedTools`, `maxTurns` and `background`), so don't count on them there. On Cursor, the role prose is what keeps the agents from editing files. To test it locally, copy the package into `~/.cursor/plugins/local/agentic-workflows` and reload the window. For a project-local install without the plugin, copy the seven skill folders into `.cursor/skills/` and the two Markdown files from `agents/` into `.cursor/agents/`. Open a new Agent chat and select `engineering-workflow`. The lead returns worker findings in that chat. [Cursor plugin reference](https://cursor.com/docs/plugins/building) · [Cursor subagents](https://cursor.com/docs/agent/subagents)
+Use the Cursor plugin manifest in `.cursor-plugin/plugin.json` when importing this package. It loads the seven skills and the same `workflow-reviewer` and `workflow-scout` agents from `agents/` that Claude Code uses. Cursor documents only `name`, `description`, `model`, `readonly` and `is_background` for agents, and it loads Claude Code agent files for compatibility. Its docs don't mention the Claude Code fields in these files (`omitClaudeMd`, `disallowedTools`, `maxTurns` and `background`), so don't count on them there. On Cursor, the role prose is what keeps the agents from editing files. Cursor installs from the `main` branch, which holds releases. To test it locally, copy a checkout of `main` into `~/.cursor/plugins/local/agentic-workflows` and reload the window. For a project-local install without the plugin, copy the seven skill folders into `.cursor/skills/` and the two Markdown files from `agents/` into `.cursor/agents/`. Open a new Agent chat and select `engineering-workflow`. The lead returns worker findings in that chat. [Cursor plugin reference](https://cursor.com/docs/plugins/building) · [Cursor subagents](https://cursor.com/docs/agent/subagents)
 
 The package also has a root `plugin.json` for Codex. Cursor's docs don't say which manifest wins when both are present. If **Customize** shows the skills but not the two agents, Cursor has loaded the root manifest. Use the project-local install for the agents in that case.
 
@@ -37,6 +37,12 @@ For a required independent review, the workflow can run the reviewer on a model 
 ### Other Agent Skills harnesses
 
 Import or copy the seven folders in `skills/` into the same skills directory recognized by your harness. Keep their folder names and contents, including `engineering-workflow/references/`, intact so relative links work. Start with `engineering-workflow`. Hosts that support the [Agent Plugins format](https://agent-plugins.org/) can use the root `plugin.json`.
+
+## Branches and releases
+
+`main` holds releases and is what every install tracks. Development happens on `dev`, the default branch, and pull requests target it. Pull requests don't change `version`.
+
+To release, run the **Release** workflow from the Actions tab with the new version, such as `0.8.0`. It sets `version` in `plugin.json`, `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json`, commits that on `dev`, tags it `vX.Y.Z` and fast-forwards `main` to it. Claude Code updates an install only when `version` changes, and Codex and Cursor follow new commits on `main`, so installs see only releases.
 
 ## Make it the default
 
