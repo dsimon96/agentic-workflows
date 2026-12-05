@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/dsimon96/agentic-workflows",
   "repository": "https://github.com/dsimon96/agentic-workflows",
+  "license": "MIT",
   "keywords": [
     "engineering-workflow",
     "agent-skills",
