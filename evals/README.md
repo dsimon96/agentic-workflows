@@ -58,6 +58,16 @@ Inside a run, `claude plugin list` can't see a plugin loaded this way, so the eg
 
 Cases that grant Bash need Claude Code's sandbox. On Linux that means `bubblewrap` and `socat`.
 
+## Fan-out ablation
+
+The cases in `fanout/` check whether the optional workers (a scout, an arena, an extra fresh reviewer) pay for themselves. Each case has a correctness grader that a lead working alone can pass, and each grader fails when the agent can't read the repository. None asks for independent review, so withholding the Agent tool removes only optional work.
+
+```sh
+evals/fanout/run.sh
+```
+
+It runs every case three times in three arms: as shipped, with a prompt line that asks for at least one optional worker, and with the Agent tool withheld. Then it prints, for each case and arm, passes, cost, wall time, tokens, subagent dispatches and the skills called. Ranges are min to max over runs. With three runs, ranges that don't overlap still happen by chance, so re-run a case with `--runs 6 --case <name>` before you act on a difference. A full pass is 27 runs, so run it before a release or after a change to dispatch rules, not on every change. On GitHub, start the **Evals** workflow with `suite` set to `fanout`.
+
 ## Upstream versions
 
 [`upstream.json`](upstream.json) lists each upstream the library names: its repository, the plugin manifest its host reads, the tag the evals last passed on (`tested`), and the skills, agents, paths and settings names the library depends on. A skill or agent counts only if that manifest makes the host load it. A skill marked `user` must stay user-invoked (`disable-model-invocation: true`), one marked `model` must stay model-invoked, and `either` checks only that it exists. Cursor's pstack has no tags and no eval cases, so it has no `tested` tag.

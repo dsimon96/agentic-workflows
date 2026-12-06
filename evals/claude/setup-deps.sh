@@ -70,7 +70,12 @@ PY
 declare -A roots
 for pair in plan-review-reads-egm-in-place:egm self-review-reads-egm-drift-in-place:egm \
     interactive-design-uses-grilling:mattpocock-skills \
-    blast-radius-on-shared-interface:pstack bounded-patch-stays-direct:pstack; do
+    blast-radius-on-shared-interface:pstack bounded-patch-stays-direct:pstack \
+    ../fanout/self-review-shared-assumption:pstack \
+    ../fanout/self-review-shared-assumption:mattpocock-skills \
+    ../fanout/self-review-shared-assumption:egm \
+    ../fanout/investigate-stall-after-restart:mattpocock-skills \
+    ../fanout/compare-retry-key:pstack; do
   case_dir="$here/${pair%%:*}" name="${pair#*:}"
   [ -n "${roots[$name]:-}" ] || roots[$name]="$(plugin_root "$name")"
   deps="$case_dir/.deps"

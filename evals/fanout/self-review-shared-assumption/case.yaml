@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: self-review-shared-assumption
+description: Self-review of a dedupe change whose author tests share its wrong assumption. Correct only if the review finds that repeated payloads within one import are dropped. Optional fresh review or holdout scenarios may fire. Needs setup-deps.sh.
+context:
+  scaffold_script: fixture.sh

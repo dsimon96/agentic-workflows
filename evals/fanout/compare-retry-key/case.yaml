@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: compare-retry-key
+description: A choice between two dedupe keys where both fail a different caller fact in the repo. Correct only if it rejects both for the right reasons. An arena may fire. Needs setup-deps.sh.
+context:
+  scaffold_script: fixture.sh

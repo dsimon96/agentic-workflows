@@ -8,6 +8,11 @@ name: Evals
 on:
   workflow_dispatch:
     inputs:
+      suite:
+        description: Which suite to run. fanout compares optional fan-out on and off; run it per release.
+        type: choice
+        options: [claude, fanout]
+        default: claude
       args:
         description: Extra arguments for run.sh, such as --runs 3 or --case <glob>
         required: false
@@ -37,6 +42,7 @@ jobs:
       - name: Run the evals
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SUITE: ${{ inputs.suite }}
           ARGS: ${{ inputs.args }}
         run: |
           set -o pipefail
@@ -46,7 +52,7 @@ jobs:
           fi
           # ARGS is split into words on purpose.
           # shellcheck disable=SC2086
-          evals/claude/run.sh --no-publish $ARGS 2>&1 | tee "$RUNNER_TEMP/out.txt"
+          "evals/$SUITE/run.sh" --no-publish $ARGS 2>&1 | tee "$RUNNER_TEMP/out.txt"
 
       - name: Summarize
         if: ${{ !cancelled() }}
