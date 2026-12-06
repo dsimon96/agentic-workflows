@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arm: [skills, contract]
+        arm: [contract]
     steps:
       - uses: actions/checkout@v5
 
@@ -36,7 +36,7 @@ jobs:
       - name: Run the arm
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          ARGS: ${{ inputs.args || '--runs 5' }}
+          ARGS: ${{ inputs.args || '--runs 2' }}
         run: |
           set -o pipefail
           if [ "${{ matrix.arm }}" = skills ]; then script=evals/claude/run.sh; else script=evals/contract/run-arm.sh; fi
@@ -51,3 +51,34 @@ jobs:
           echo "=== RESULT JSON"
           python3 -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/result.json"
           echo "=== END RESULT JSON"
+
+      - name: Dump traces
+        if: ${{ !cancelled() }}
+        run: |
+          for f in /tmp/claude-eval-*/out/trace.jsonl; do
+            python3 - "$f" <<'EOF'
+          import json, sys
+          path = sys.argv[1]
+          lines = [json.loads(l) for l in open(path) if l.strip()]
+          raw = open(path).read()
+          print("=" * 20, path, "contract-in-trace:", "Engineering contract" in raw)
+          for e in lines:
+              t = e.get("type")
+              if t == "system":
+                  print("SYSTEM", json.dumps({k: e[k] for k in e if k in ("subtype", "memory_paths", "claude_md", "skills", "agents", "plugins")})[:600])
+              m = e.get("message") or {}
+              c = m.get("content")
+              if isinstance(c, str):
+                  print(t.upper(), c[:300].replace("\n", " "))
+                  continue
+              for b in c or []:
+                  if b.get("type") == "text":
+                      print(t.upper(), "TEXT", b["text"][:700].replace("\n", " "))
+                  elif b.get("type") == "tool_use":
+                      print(t.upper(), "TOOL", b["name"], json.dumps(b["input"])[:300])
+                  elif b.get("type") == "tool_result":
+                      x = b.get("content")
+                      x = x if isinstance(x, str) else json.dumps(x)
+                      print(t.upper(), "RESULT", x[:200].replace("\n", " "))
+          EOF
+          done
