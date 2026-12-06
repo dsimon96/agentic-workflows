@@ -6,6 +6,8 @@
 name: Evals
 
 on:
+  push:
+    branches: [claude/project-thread-kc1519]
   workflow_dispatch:
     inputs:
       args:
