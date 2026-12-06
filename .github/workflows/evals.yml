@@ -3,6 +3,12 @@
 # repository secret, a token from `claude setup-token` (or
 # `npx @anthropic-ai/claude-code setup-token`), so runs count toward that
 # Claude subscription.
+#
+# Start it only by dispatch, never from a push or pull_request trigger. To try
+# a change on a branch, edit this file or the scripts on that branch and
+# dispatch the workflow with that branch as the ref: GitHub runs the branch's
+# copy of the file. Each run stops starting new eval sessions once it has spent
+# max_cost_usd at API prices.
 name: Evals
 
 on:
@@ -12,12 +18,22 @@ on:
         description: Extra arguments for run.sh, such as --runs 3 or --case <glob>
         required: false
         default: ""
+      max_cost_usd:
+        description: Spending cap for the run at API prices. One run per case costs about $1; raise it for --runs 3 before a release.
+        required: false
+        default: "2"
 
 permissions:
   contents: read
 
+# A new dispatch on the same branch replaces one still running.
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   evals:
+    if: github.event_name == 'workflow_dispatch'
     # On Ubuntu 24.04 the sandbox's seccomp helper can't set up its nested user
     # namespace, so every sandboxed Bash call fails before it starts, even with
     # the AppArmor user-namespace restriction lifted
@@ -38,6 +54,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ARGS: ${{ inputs.args }}
+          MAX_COST_USD: ${{ inputs.max_cost_usd }}
         run: |
           set -o pipefail
           if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
@@ -46,7 +63,7 @@ jobs:
           fi
           # ARGS is split into words on purpose.
           # shellcheck disable=SC2086
-          evals/claude/run.sh --no-publish $ARGS 2>&1 | tee "$RUNNER_TEMP/out.txt"
+          evals/claude/run.sh --no-publish --max-cost-usd "${MAX_COST_USD:-2}" $ARGS 2>&1 | tee "$RUNNER_TEMP/out.txt"
 
       - name: Summarize
         if: ${{ !cancelled() }}

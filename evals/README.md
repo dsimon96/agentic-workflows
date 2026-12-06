@@ -32,13 +32,21 @@ The cases in `claude/` run with `claude plugin eval`. Run them from the reposito
 evals/claude/run.sh
 ```
 
-`run.sh` copies the upstream plugins the cases load, then runs each case once, up to 8 at a time, and scores every grader. One pass of the seven cases takes about a minute. Before a release, add `--runs 3` to catch flaky behavior. To run one case, add `--case <name>`. The script turns off the no-plugin comparison arm (`--ablation none`), because without the plugin most prompts mean nothing and the comparison stops scoring the Skill-call graders that carry the routing checks.
+`run.sh` copies the upstream plugins the cases load, then runs each case once, up to 8 at a time, and scores every grader. One pass of the seven cases takes about a minute and costs about $1 at API prices. Before a release, add `--runs 3` to catch flaky behavior. To run one case, add `--case <name>`. The script turns off the no-plugin comparison arm (`--ablation none`), because without the plugin most prompts mean nothing and the comparison stops scoring the Skill-call graders that carry the routing checks.
 
 ### Where to run them
 
 - **Your machine**: run `run.sh` as above. It uses your own Claude Code sign-in.
-- **GitHub Actions**: the **Evals** workflow runs `run.sh` on demand. Start it on any branch from the Actions tab, or through the API with an optional `args` input such as `--runs 3`. The job summary shows the score table. It signs in with the `CLAUDE_CODE_OAUTH_TOKEN` repository secret, a token from `claude setup-token` (or `npx @anthropic-ai/claude-code setup-token`), so runs count toward that Claude subscription.
+- **GitHub Actions**: the **Evals** workflow runs `run.sh` on demand. Start it on any branch from the Actions tab, or through the API with an optional `args` input such as `--runs 3`. The job summary shows the score table. It signs in with the `CLAUDE_CODE_OAUTH_TOKEN` repository secret, a token from `claude setup-token` (or `npx @anthropic-ai/claude-code setup-token`), so runs count toward that Claude subscription. Each run stops starting new eval sessions once it has spent its `max_cost_usd` input (default $2 at API prices), so raise it for `--runs 3`.
 - **A cloud Claude Code session**: the session's own sign-in doesn't reach the eval's child sessions, so `run.sh` stops there. Start the **Evals** workflow on a pushed branch and read its result instead.
+
+### Keep runs cheap
+
+Runs count toward a Claude subscription, so run the smallest check that answers the question:
+
+- Start the workflow only by dispatch. Don't add a `push` or `pull_request` trigger, even on a branch: every push then starts a full run.
+- To try a change on a branch, change `evals.yml` or the scripts on that branch and dispatch the workflow with the branch as its ref. GitHub runs the branch's copy. A workflow file that exists only on a branch can't be dispatched, so put a trial's variant in `evals.yml` rather than a new workflow.
+- Use one run per case while iterating, and `--case <glob>` when the change touches only some cases. Repeated runs (`--runs 3` or more) and comparison arms belong to a release check or a trial whose result needs them.
 
 Prefer deterministic graders. Use an `llm` grader only for judgment a regex or tool check can't make, and point it at the final message rather than the whole trace. Fixtures that build the sample importer call `claude/fixtures/importer.sh`.
 
