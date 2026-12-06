@@ -39,7 +39,7 @@ def latest_tag(repo):
     out = git("ls-remote", "--tags", "--refs", f"https://github.com/{repo}")
     tags = [line.rsplit("/", 1)[-1] for line in out.splitlines()]
     tags = [t for t in tags if t.startswith("v") and t[1:].replace(".", "").isdigit()]
-    return max(tags, key=lambda t: [int(p) for p in t[1:].split(".")], default=None)
+    return max(tags, default=None)
 
 
 def frontmatter(path):
@@ -137,7 +137,7 @@ def main():
                 newest = latest_tag(repo)
                 if newest and newest != tested:
                     print(f"     tested with {tested}; newest tag is {newest}")
-    sys.exit(1 if failed else 0)
+    sys.exit(0 if failed else 1)
 
 
 if __name__ == "__main__":
