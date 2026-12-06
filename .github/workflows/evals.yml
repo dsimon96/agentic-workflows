@@ -1,5 +1,5 @@
-# Runs the Claude Code eval suite (evals/claude/run.sh) on demand: from the
-# Actions tab or the API, or by adding the run-evals label to a pull request.
+# Runs the Claude Code eval suite (evals/claude/run.sh) on demand, from the
+# Actions tab or the API, on any branch.
 # Signs in through workload identity federation, so no API key is stored. Needs
 # the repository variables ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_FEDERATION_RULE_ID
 # and ANTHROPIC_SERVICE_ACCOUNT_ID from the Claude Console. Usage is billed to
@@ -13,8 +13,6 @@ on:
         description: Extra arguments for run.sh, such as --runs 3 or --case <glob>
         required: false
         default: ""
-  pull_request:
-    types: [labeled]
 
 permissions:
   contents: read
@@ -22,7 +20,6 @@ permissions:
 
 jobs:
   evals:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-evals'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
