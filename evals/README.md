@@ -37,7 +37,7 @@ evals/claude/run.sh
 ### Where to run them
 
 - **Your machine**: run `run.sh` as above. It uses your own Claude Code sign-in.
-- **GitHub Actions**: the **Evals** workflow runs `run.sh` on demand. Start it on any branch from the Actions tab, or through the API with an optional `args` input such as `--runs 3`. The job summary shows the score table. It signs in through Claude Console workload identity federation, so no key is stored, and usage is billed to that Console organization. It needs the repository variables `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_SERVICE_ACCOUNT_ID`.
+- **GitHub Actions**: the **Evals** workflow runs `run.sh` on demand. Start it on any branch from the Actions tab, or through the API with an optional `args` input such as `--runs 3`. The job summary shows the score table. It signs in through Claude Console workload identity federation, so no key is stored, and usage is billed to that Console organization. The federation rule admits this repository's push and manual-dispatch runs on any branch; the workflow names its IDs.
 - **A cloud Claude Code session**: the session's own sign-in doesn't reach the eval's child sessions, so `run.sh` stops there. Start the **Evals** workflow on a pushed branch and read its result instead.
 
 Prefer deterministic graders. Use an `llm` grader only for judgment a regex or tool check can't make, and point it at the final message rather than the whole trace. Fixtures that build the sample importer call `claude/fixtures/importer.sh`.
