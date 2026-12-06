@@ -1,8 +1,8 @@
 # Runs the Claude Code eval suite (evals/claude/run.sh) on demand, from the
-# Actions tab or the API, on any branch.
-# Signs in through Claude Console workload identity federation, so no key is
-# stored: the federation rule trusts this repository's runs, and the IDs below
-# aren't secret. Usage is billed to that Console organization.
+# Actions tab or the API, on any branch. Signs in with the CLAUDE_CODE_OAUTH_TOKEN
+# repository secret, a token from `claude setup-token` (or
+# `npx @anthropic-ai/claude-code setup-token`), so runs count toward that
+# Claude subscription.
 name: Evals
 
 on:
@@ -15,17 +15,11 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   evals:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      ANTHROPIC_ORGANIZATION_ID: c7034341-6057-451f-8b16-60ed1fe2868c
-      ANTHROPIC_FEDERATION_RULE_ID: fdrl_017vounc23tXcDGmSmaWogAr
-      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_015G6d8CqUi63ee34iYvSbdz
-      ANTHROPIC_WORKSPACE_ID: wrkspc_01XCFVWU1VBpmxVgikvLzFha
     steps:
       - uses: actions/checkout@v5
 
@@ -39,20 +33,14 @@ jobs:
 
       - name: Run the evals
         env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ARGS: ${{ inputs.args }}
         run: |
           set -o pipefail
-          export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/github-oidc.jwt"
-          # GitHub's identity token lasts about 5 minutes, so keep the file fresh
-          # for runs that outlast it.
-          fetch() {
-            curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
-              | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp"
-            mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
-          }
-          fetch
-          (while sleep 240; do fetch; done) &
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::error::Add the CLAUDE_CODE_OAUTH_TOKEN repository secret."
+            exit 1
+          fi
           # ARGS is split into words on purpose.
           # shellcheck disable=SC2086
           evals/claude/run.sh --no-publish $ARGS 2>&1 | tee "$RUNNER_TEMP/out.txt"
