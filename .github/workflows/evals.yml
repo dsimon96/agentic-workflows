@@ -18,7 +18,12 @@ permissions:
 
 jobs:
   evals:
-    runs-on: ubuntu-latest
+    # On Ubuntu 24.04 the sandbox's seccomp helper can't set up its nested user
+    # namespace, so every sandboxed Bash call fails before it starts, even with
+    # the AppArmor user-namespace restriction lifted
+    # (https://github.com/anthropics/claude-code/issues/43454). 22.04 has no such
+    # restriction. Move to ubuntu-latest once that issue is fixed.
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
@@ -28,8 +33,6 @@ jobs:
           npm install -g @anthropic-ai/claude-code
           sudo apt-get -qq update
           sudo apt-get -qq install -y bubblewrap socat
-          # Ubuntu 24.04 blocks the unprivileged user namespaces bubblewrap uses.
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
       - name: Run the evals
         env:
