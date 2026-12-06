@@ -32,13 +32,13 @@ The cases in `claude/` run with `claude plugin eval`. Run them from the reposito
 evals/claude/run.sh
 ```
 
-`run.sh` copies the upstream plugins the cases load, then runs each case once, up to 8 at a time, and scores every grader. One pass of the seven cases takes about a minute. Before a release, add `--runs 3` to catch flaky behavior. To run one case, add `--case <name>`.
+`run.sh` copies the upstream plugins the cases load, then runs each case once, up to 8 at a time, and scores every grader. One pass of the seven cases takes about a minute. Before a release, add `--runs 3` to catch flaky behavior. To run one case, add `--case <name>`. The script turns off the no-plugin comparison arm (`--ablation none`), because without the plugin most prompts mean nothing and the comparison stops scoring the Skill-call graders that carry the routing checks.
 
 ### Where to run them
 
 - **Your machine**: run `run.sh` as above. It uses your own Claude Code sign-in.
-- **GitHub Actions**: the **Evals** workflow runs `run.sh` on demand. Start it from the Actions tab, through the API with an optional `args` input such as `--runs 3`, or by adding the `run-evals` label to a pull request. The job summary shows the score table. It needs the `CLAUDE_CODE_OAUTH_TOKEN` repository secret, a token from `claude setup-token`.
-- **A cloud Claude Code session**: the session's own sign-in doesn't reach the eval's child sessions, so `run.sh` stops unless `EVAL_CLAUDE_CODE_OAUTH_TOKEN` holds a token from `claude setup-token`. Set it as an environment variable on the cloud environment, where every session in that environment can read it. A cloud session can also start the **Evals** workflow on its pushed branch and read the result, which keeps the token out of the session. The script turns off the no-plugin comparison arm (`--ablation none`), because without the plugin most prompts mean nothing and the comparison stops scoring the Skill-call graders that carry the routing checks.
+- **GitHub Actions**: the **Evals** workflow runs `run.sh` on demand. Start it from the Actions tab, through the API with an optional `args` input such as `--runs 3`, or by adding the `run-evals` label to a pull request. The job summary shows the score table. It needs one repository secret: `CLAUDE_CODE_OAUTH_TOKEN`, a token from `claude setup-token` (or `npx @anthropic-ai/claude-code setup-token` without installing Claude Code) billed to your subscription, or `ANTHROPIC_API_KEY`, a Console API key billed per use.
+- **A cloud Claude Code session**: the session's own sign-in doesn't reach the eval's child sessions, so `run.sh` stops unless `EVAL_CLAUDE_CODE_OAUTH_TOKEN` holds such a token or `EVAL_ANTHROPIC_API_KEY` holds an API key. Set it as an environment variable on the cloud environment, where every session in that environment can read it. A cloud session can also start the **Evals** workflow on its pushed branch and read the result, which keeps the token out of the session.
 
 Prefer deterministic graders. Use an `llm` grader only for judgment a regex or tool check can't make, and point it at the final message rather than the whole trace. Fixtures that build the sample importer call `claude/fixtures/importer.sh`.
 
