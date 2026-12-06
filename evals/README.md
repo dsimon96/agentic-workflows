@@ -44,7 +44,7 @@ evals/claude/run.sh
 
 Runs count toward a Claude subscription, so run the smallest check that answers the question:
 
-- Start the workflow only by dispatch. Don't add a `push` or `pull_request` trigger, even on a branch: every push then starts a full run.
+- Start the workflow only by dispatch. `run.sh` refuses to run in GitHub Actions for any other event, so a `push` or `pull_request` trigger, even on a branch, starts nothing.
 - To try a change on a branch, change `evals.yml` or the scripts on that branch and dispatch the workflow with the branch as its ref. GitHub runs the branch's copy. A workflow file that exists only on a branch can't be dispatched, so put a trial's variant in `evals.yml` rather than a new workflow.
 - Use one run per case while iterating, and `--case <glob>` when the change touches only some cases. Repeated runs (`--runs 3` or more) and comparison arms belong to a release check or a trial whose result needs them.
 
