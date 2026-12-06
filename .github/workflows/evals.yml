@@ -28,7 +28,6 @@ jobs:
       ANTHROPIC_FEDERATION_RULE_ID: fdrl_017vounc23tXcDGmSmaWogAr
       ANTHROPIC_SERVICE_ACCOUNT_ID: svac_015G6d8CqUi63ee34iYvSbdz
       ANTHROPIC_WORKSPACE_ID: wrkspc_01XCFVWU1VBpmxVgikvLzFha
-      ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/github-oidc.jwt
     steps:
       - uses: actions/checkout@v5
 
@@ -45,6 +44,7 @@ jobs:
           ARGS: ${{ inputs.args }}
         run: |
           set -o pipefail
+          export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/github-oidc.jwt"
           # GitHub's identity token lasts about 5 minutes, so keep the file fresh
           # for runs that outlast it.
           fetch() {
