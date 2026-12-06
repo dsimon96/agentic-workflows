@@ -4,10 +4,9 @@
 # trivial and already-reviewed pull requests, so pushes after the first review
 # don't start another. Pull requests from forks never run it.
 #
-# Signs in through Claude Console workload identity federation, so no key is
-# stored. The review rule's ID lives in the repository variable
-# CLAUDE_REVIEW_FEDERATION_RULE_ID; the other IDs aren't secret. Usage is billed
-# to that Console organization, and each run writes its cost to the job summary.
+# Signs in with the CLAUDE_CODE_OAUTH_TOKEN repository secret, so usage counts
+# against that Claude subscription. Each run writes its API-equivalent cost to
+# the job summary as a gauge of how much it uses.
 name: Review
 
 on:
@@ -16,9 +15,8 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
   issues: read
-  id-token: write
 
 concurrency:
   group: review-${{ github.event.pull_request.number }}
@@ -39,10 +37,10 @@ jobs:
       - id: claude
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_federation_rule_id: ${{ vars.CLAUDE_REVIEW_FEDERATION_RULE_ID }}
-          anthropic_organization_id: c7034341-6057-451f-8b16-60ed1fe2868c
-          anthropic_service_account_id: svac_015G6d8CqUi63ee34iYvSbdz
-          anthropic_workspace_id: wrkspc_01XCFVWU1VBpmxVgikvLzFha
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The workflow's own token posts the comments, so the run needs no
+          # GitHub App token exchange.
+          github_token: ${{ github.token }}
           plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
           plugins: "code-review@claude-plugins-official"
           prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
@@ -56,5 +54,5 @@ jobs:
           EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
         run: |
           jq -r 'map(select(.type == "result")) | last
-            | "Review cost: $\(.total_cost_usd // "unknown") over \(.num_turns // "?") turns"' \
+            | "Review usage (API-equivalent): $\(.total_cost_usd // "unknown") over \(.num_turns // "?") turns"' \
             "$EXECUTION_FILE" | tee -a "$GITHUB_STEP_SUMMARY"
