@@ -1,8 +1,9 @@
 # Runs the Claude Code eval suite (evals/claude/run.sh) on demand: from the
 # Actions tab or the API, or by adding the run-evals label to a pull request.
-# Needs one repository secret: CLAUDE_CODE_OAUTH_TOKEN, a token from
-# `claude setup-token` billed to that subscription, or ANTHROPIC_API_KEY, a Console
-# API key billed per use. The token wins when both are set.
+# Signs in through workload identity federation, so no API key is stored. Needs
+# the repository variables ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_FEDERATION_RULE_ID
+# and ANTHROPIC_SERVICE_ACCOUNT_ID from the Claude Console. Usage is billed to
+# that Console organization.
 name: Evals
 
 on:
@@ -17,12 +18,18 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   evals:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-evals'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/github-oidc.jwt
     steps:
       - uses: actions/checkout@v5
 
@@ -36,15 +43,19 @@ jobs:
 
       - name: Run the evals
         env:
-          EVAL_CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          EVAL_ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ARGS: ${{ inputs.args }}
         run: |
           set -o pipefail
-          if [ -z "$EVAL_CLAUDE_CODE_OAUTH_TOKEN$EVAL_ANTHROPIC_API_KEY" ]; then
-            echo "::error::Add the CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY repository secret."
-            exit 1
-          fi
+          # GitHub's identity token lasts about 5 minutes, so keep the file fresh
+          # for runs that outlast it.
+          fetch() {
+            curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+              | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp"
+            mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+          }
+          fetch
+          (while sleep 240; do fetch; done) &
           # ARGS is split into words on purpose.
           # shellcheck disable=SC2086
           evals/claude/run.sh --no-publish $ARGS 2>&1 | tee "$RUNNER_TEMP/out.txt"

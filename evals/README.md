@@ -37,8 +37,8 @@ evals/claude/run.sh
 ### Where to run them
 
 - **Your machine**: run `run.sh` as above. It uses your own Claude Code sign-in.
-- **GitHub Actions**: the **Evals** workflow runs `run.sh` on demand. Start it from the Actions tab, through the API with an optional `args` input such as `--runs 3`, or by adding the `run-evals` label to a pull request. The job summary shows the score table. It needs one repository secret: `CLAUDE_CODE_OAUTH_TOKEN`, a token from `claude setup-token` (or `npx @anthropic-ai/claude-code setup-token` without installing Claude Code) billed to your subscription, or `ANTHROPIC_API_KEY`, a Console API key billed per use.
-- **A cloud Claude Code session**: the session's own sign-in doesn't reach the eval's child sessions, so `run.sh` stops unless `EVAL_CLAUDE_CODE_OAUTH_TOKEN` holds such a token or `EVAL_ANTHROPIC_API_KEY` holds an API key. Set it as an environment variable on the cloud environment, where every session in that environment can read it. A cloud session can also start the **Evals** workflow on its pushed branch and read the result, which keeps the token out of the session.
+- **GitHub Actions**: the **Evals** workflow runs `run.sh` on demand. Start it from the Actions tab, through the API with an optional `args` input such as `--runs 3`, or by adding the `run-evals` label to a pull request. The job summary shows the score table. It signs in through Claude Console workload identity federation, so no key is stored, and usage is billed to that Console organization. It needs the repository variables `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_FEDERATION_RULE_ID` and `ANTHROPIC_SERVICE_ACCOUNT_ID`.
+- **A cloud Claude Code session**: the session's own sign-in doesn't reach the eval's child sessions, so `run.sh` stops there. Start the **Evals** workflow on a pushed branch and read its result instead.
 
 Prefer deterministic graders. Use an `llm` grader only for judgment a regex or tool check can't make, and point it at the final message rather than the whole trace. Fixtures that build the sample importer call `claude/fixtures/importer.sh`.
 
@@ -56,7 +56,7 @@ The eval loader refused an extra plugin placed outside the case directory, even 
 
 Inside a run, `claude plugin list` can't see a plugin loaded this way, so the egm cases cover the fallback routes. In the plan-review case, the lead can't find EGM's root and dispatches `egm:egm-design`. In the drift case, `egm-drift-report` has no agent fallback, so the lead reports drift as unchecked. Reading `egm-review` or `egm-drift-report` in place from an installed root needs a manual check in a real session.
 
-Cases that grant Bash need Claude Code's sandbox. On Linux that means `bubblewrap` and `socat`. When they are missing and `run.sh` runs as root with `apt-get`, as in a cloud session, it installs them.
+Cases that grant Bash need Claude Code's sandbox. On Linux that means `bubblewrap` and `socat`.
 
 ## Upstream versions
 
