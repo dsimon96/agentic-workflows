@@ -3,9 +3,9 @@
 # results for comparison.
 name: Contract trial
 
+# To rerun from this branch, add a push trigger for it; workflow_dispatch only
+# works once the file is on the default branch.
 on:
-  push:
-    branches: [claude/project-thread-wd5s98]
   workflow_dispatch:
     inputs:
       args:
