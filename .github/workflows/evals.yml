@@ -1,12 +1,13 @@
 # Runs the Claude Code eval suite (evals/claude/run.sh) on demand, from the
 # Actions tab or the API, on any branch.
-# Signs in through workload identity federation, so no API key is stored. Needs
-# the repository variables ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_FEDERATION_RULE_ID
-# and ANTHROPIC_SERVICE_ACCOUNT_ID from the Claude Console. Usage is billed to
-# that Console organization.
+# Signs in through Claude Console workload identity federation, so no key is
+# stored: the federation rule trusts this repository's runs, and the IDs below
+# aren't secret. Usage is billed to that Console organization.
 name: Evals
 
 on:
+  push:
+    branches: [claude/project-thread-kc1519]
   workflow_dispatch:
     inputs:
       args:
@@ -23,9 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-      ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_ORGANIZATION_ID: c7034341-6057-451f-8b16-60ed1fe2868c
+      ANTHROPIC_FEDERATION_RULE_ID: fdrl_017vounc23tXcDGmSmaWogAr
+      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_015G6d8CqUi63ee34iYvSbdz
+      ANTHROPIC_WORKSPACE_ID: wrkspc_01XCFVWU1VBpmxVgikvLzFha
       ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ runner.temp }}/github-oidc.jwt
     steps:
       - uses: actions/checkout@v5
