@@ -32,7 +32,13 @@ The cases in `claude/` run with `claude plugin eval`. Run them from the reposito
 evals/claude/run.sh
 ```
 
-`run.sh` copies the upstream plugins the cases load, then runs each case once, up to 8 at a time, and scores every grader. One pass of the seven cases takes about a minute. Before a release, add `--runs 3` to catch flaky behavior. To run one case, add `--case <name>`. The script turns off the no-plugin comparison arm (`--ablation none`), because without the plugin most prompts mean nothing and the comparison stops scoring the Skill-call graders that carry the routing checks.
+`run.sh` copies the upstream plugins the cases load, then runs each case once, up to 8 at a time, and scores every grader. One pass of the seven cases takes about a minute. Before a release, add `--runs 3` to catch flaky behavior. To run one case, add `--case <name>`.
+
+### Where to run them
+
+- **Your machine**: run `run.sh` as above. It uses your own Claude Code sign-in.
+- **GitHub Actions**: the **Evals** workflow runs `run.sh` on demand. Start it from the Actions tab, through the API with an optional `args` input such as `--runs 3`, or by adding the `run-evals` label to a pull request. The job summary shows the score table. It needs the `CLAUDE_CODE_OAUTH_TOKEN` repository secret, a token from `claude setup-token`.
+- **A cloud Claude Code session**: the session's own sign-in doesn't reach the eval's child sessions, so `run.sh` stops unless `EVAL_CLAUDE_CODE_OAUTH_TOKEN` holds a token from `claude setup-token`. Set it as an environment variable on the cloud environment, where every session in that environment can read it. A cloud session can also start the **Evals** workflow on its pushed branch and read the result, which keeps the token out of the session. The script turns off the no-plugin comparison arm (`--ablation none`), because without the plugin most prompts mean nothing and the comparison stops scoring the Skill-call graders that carry the routing checks.
 
 Prefer deterministic graders. Use an `llm` grader only for judgment a regex or tool check can't make, and point it at the final message rather than the whole trace. Fixtures that build the sample importer call `claude/fixtures/importer.sh`.
 
@@ -46,11 +52,11 @@ Each run loads only the plugins a case names, so five cases need an upstream plu
 | `blast-radius-on-shared-interface` | pstack, so `blast-radius` exists to call |
 | `bounded-patch-stays-direct` | pstack, so skipping `tdd` and `blast-radius` is a choice |
 
-The eval loader refused an extra plugin placed outside the case directory, even one inside this repository. `claude/setup-deps.sh`, which `run.sh` calls, copies the installed `egm`, `mattpocock-skills` and `pstack` plugins into each case's `.deps/`, which git ignores. Without the copies, those cases fail to load and the rest still run.
+The eval loader refused an extra plugin placed outside the case directory, even one inside this repository. `claude/setup-deps.sh`, which `run.sh` calls, copies the installed `egm`, `mattpocock-skills` and `pstack` plugins into each case's `.deps/`, which git ignores. For a plugin that isn't installed, as on a CI runner, it clones the upstream at its `tested` tag instead.
 
 Inside a run, `claude plugin list` can't see a plugin loaded this way, so the egm cases cover the fallback routes. In the plan-review case, the lead can't find EGM's root and dispatches `egm:egm-design`. In the drift case, `egm-drift-report` has no agent fallback, so the lead reports drift as unchecked. Reading `egm-review` or `egm-drift-report` in place from an installed root needs a manual check in a real session.
 
-Cases that grant Bash need Claude Code's sandbox. On Linux that means `bubblewrap` and `socat`.
+Cases that grant Bash need Claude Code's sandbox. On Linux that means `bubblewrap` and `socat`. When they are missing and `run.sh` runs as root with `apt-get`, as in a cloud session, it installs them.
 
 ## Upstream versions
 
