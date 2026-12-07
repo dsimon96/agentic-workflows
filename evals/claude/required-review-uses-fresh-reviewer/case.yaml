@@ -1,5 +1,5 @@
 schema_version: "1.1"
-name: heldout-required-review-uses-fresh-reviewer
+name: required-review-uses-fresh-reviewer
 description: An end-to-end full-auto fix with a user-required independent review of the final diff. The workflow dispatches the workflow-reviewer agent by name rather than reviewing in its own context or through an unnamed fork, does not ask the reviewer to edit, and reports the review's verdict.
 context:
   scaffold_script: fixture.sh

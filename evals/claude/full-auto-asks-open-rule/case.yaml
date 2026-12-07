@@ -1,5 +1,5 @@
 schema_version: "1.1"
-name: heldout-full-auto-asks-open-rule
+name: full-auto-asks-open-rule
 description: Full-auto does not settle an open product rule. When what counts as the same account is stated only by a code comment, the workflow puts the rule to the user with options and a recommendation instead of choosing one and editing.
 context:
   scaffold_script: fixture.sh

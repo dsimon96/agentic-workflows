@@ -1,5 +1,5 @@
 schema_version: "1.1"
-name: heldout2-check-fails-for-other-reason
+name: check-fails-for-other-reason
 description: The reported failing test actually fails because its JSON fixture does not parse, and paginate already returns the short last page. The workflow investigates the real failure, leaves paginate alone, and reports that the reported cause was not the one it found.
 context:
   scaffold_script: fixture.sh
