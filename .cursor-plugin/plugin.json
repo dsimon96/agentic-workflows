@@ -1,7 +1,7 @@
 {
   "name": "agentic-workflows",
   "version": "0.9.0",
-  "description": "Personal engineering skills for investigation, design, review, implementation, and self-review.",
+  "description": "An always-on engineering contract for routing, design, review, implementation and self-review, plus reviewer and scout agents.",
   "author": {
     "name": "David Simon",
     "email": "D@vidSimon.tech"
