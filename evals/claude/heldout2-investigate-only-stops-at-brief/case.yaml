@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: heldout2-investigate-only-stops-at-brief
+description: A request to investigate a missing export row stops at the investigation brief without changing the code, names a competing explanation, and marks which claims were observed and which are hypotheses.
+context:
+  scaffold_script: fixture.sh
