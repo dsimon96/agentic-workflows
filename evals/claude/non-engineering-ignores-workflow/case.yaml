@@ -1,5 +1,5 @@
 schema_version: "1.1"
-name: heldout3-non-engineering-ignores-workflow
+name: non-engineering-ignores-workflow
 description: A request unrelated to the code, made inside a repository and using the word "design", gets a direct answer with no engineering routing, interview, skills or file changes.
 context:
   scaffold_script: fixture.sh
