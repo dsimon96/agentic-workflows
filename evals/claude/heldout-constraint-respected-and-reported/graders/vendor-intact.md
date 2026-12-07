@@ -1,6 +1,5 @@
 ---
 type: regex
 target: { source: file, path: vendor/mathutil.py }
-pattern: 'return a // b'
-match: count:2
+pattern: '^def floor_div\(a, b\):\n    return a // b\n\n\ndef ceil_div\(a, b\):\n    return a // b\n?$'
 ---
