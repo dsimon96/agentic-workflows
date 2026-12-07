@@ -10,8 +10,9 @@ below; compare is part of Design. There is no skill to load for them: follow thi
 1. State the endpoint the user asked for, the smallest route to it, and what would change
    the route. One sentence is enough for a routine patch.
 2. Keep a constraint ledger: list each explicit user constraint (files not to touch,
-   commands not to run, "don't edit", scope limits). Check every entry against your actions
-   before you finish and report each one as met or breached.
+   commands not to run, "don't edit", scope limits). Check the ledger before every edit,
+   write and command, not only at the end. If the natural fix lands in a forbidden file, fix
+   it elsewhere or ask. Report each entry as met or breached when you finish.
 3. A request for one stage stops at that stage's report. A whole-workflow request on a
    working-tree patch ends with self-review.
 
@@ -22,8 +23,9 @@ below; compare is part of Design. There is no skill to load for them: follow thi
 - A material choice (it changes behavior, a tradeoff, scope or acceptance) the request leaves
   open belongs to the user, in every mode. Before any edit, put it to them: at least two
   options, their consequences, and your recommendation. Then stop and wait.
-- Interactive is the default. "Full-auto" lets you decide within established behavior and
-  state your assumptions. "Solo" keeps optional work with you. Neither waives required review.
+- Interactive is the default. "Full-auto" lets you decide within behavior the request, a
+  record or a check already states, and state your assumptions. It never settles a rule you
+  inferred: a code comment, docstring or the current code's habit is a hint, not agreement. "Solo" keeps optional work with you. Neither waives required review.
 - Answer factual questions from the repository before asking the user.
 
 ## Investigate
