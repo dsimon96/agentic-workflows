@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agentic-workflows",
   "version": "0.9.0",
-  "description": "An always-on engineering contract for routing, design, review, implementation and self-review, plus reviewer and scout agents.",
+  "description": "Personal engineering skills for investigation, design, review, implementation, and self-review.",
   "author": {
     "name": "David Simon",
     "email": "D@vidSimon.tech"
@@ -17,12 +17,11 @@
     "software-design",
     "subagents"
   ],
-  "hooks": "./hooks/hooks.json",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Agentic Workflows",
-        "shortDescription": "Always-on engineering contract",
+        "shortDescription": "Personal engineering skills",
         "category": "Productivity",
         "developerName": "David Simon",
         "websiteURL": "https://github.com/dsimon96/agentic-workflows"

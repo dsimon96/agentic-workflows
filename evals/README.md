@@ -32,7 +32,7 @@ The cases in `claude/` run with `claude plugin eval`. Run them from the reposito
 evals/claude/run.sh
 ```
 
-`run.sh` copies the upstream plugins the cases load, then runs each case once, up to 8 at a time, and scores every grader. One pass of the seven cases takes about a minute. Before a release, add `--runs 3` to catch flaky behavior. To run one case, add `--case <name>`. The script turns off the no-plugin comparison arm (`--ablation none`), because without the plugin the contract doesn't load and most prompts mean nothing.
+`run.sh` copies the upstream plugins the cases load, then runs each case once, up to 8 at a time, and scores every grader. One pass of the fifteen cases takes about two minutes. Before a release, add `--runs 3` to catch flaky behavior. To run one case, add `--case <name>`. The script turns off the no-plugin comparison arm (`--ablation none`), because without the plugin most prompts mean nothing and the comparison stops scoring the Skill-call graders that carry the routing checks.
 
 ### Where to run them
 
